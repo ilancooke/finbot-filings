@@ -1,5 +1,13 @@
 # SEC document acquisition architecture
 
+The pending co-registrant compatibility fix recognizes aliases only in SEC index
+document tables. Both CIKs must be labelled filers, directory identity and exact
+accession must agree, and the basename must be in the directory. Canonical issuer
+download URLs and identities are retained. Body/image link rules are unchanged.
+This proves package membership, not financial attribution. Explicit Item 2.02
+references to bare Exhibit 99 are supported as a v3 routing format correction.
+
+
 This document describes the current service and its durable contracts. The POC
 migration and subsequent earnings-filtering work are complete. Use
 [README](../README.md) for installation, commands and settings,

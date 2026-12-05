@@ -1,5 +1,13 @@
 # Open work
 
+Local implementation pending release: all eleven audited co-registrant index
+failures are covered by compact regression cases; index alias checks preserve
+canonical issuer downloads, and explicitly referenced bare Exhibit 99 routes
+correctly. Earnings now processes combined reports automatically with company
+attribution, source citations and supported target-fact checks. Remaining
+extraction-owned work is live quality evaluation and broader layout coverage.
+
+
 The migration and earnings-filtering delivery are complete. These items track
 remaining investigations or future scope; they do not authorize implementation,
 cloud changes, provider calls or terminal redrive. Current contracts belong in

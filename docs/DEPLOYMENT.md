@@ -1,5 +1,15 @@
 # Deployment and recovery runbook
 
+Pending co-registrant/Exhibit 99 release: deploy notifications provenance
+compatibility, then earnings v7 with automatic issuer attribution and source validation, then
+this producer. Preserve current universe, cutoffs, queues and checkpoints.
+Validate release CI and the deployed revision before previewing a fresh failed-work
+plan. Do not execute an older recovery plan after a release changes source decisions.
+A parser deployment does not reopen terminal filings or delete failed-work reports.
+Combined filings should proceed through automatic target-company extraction and
+source validation; inspect recovered outcomes before expanding retries.
+
+
 Use [README](../README.md) for local commands/settings,
 [ARCHITECTURE](ARCHITECTURE.md) for durable contracts and
 [DECISIONS](DECISIONS.md) for policy rationale. Commands that deploy, publish, seed,

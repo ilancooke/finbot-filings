@@ -2,6 +2,7 @@
 from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import datetime
+import re
 from urllib.parse import parse_qs, unquote, urljoin, urlsplit
 
 from bs4 import BeautifulSoup
@@ -58,6 +59,50 @@ def _link_name(href, filing):
     return _filename(unquote(url.path[len(prefix):]))
 
 
+def _index_link_name(href, filing, *, registrants, names, directory_verified):
+    """Recognize co-filer aliases only in verified SEC index document tables.
+
+    Return a basename, never an alternate download location. Document/image
+    routing continues to use the issuer-bound `_link_name` above.
+    """
+    url = urlsplit(urljoin(filing.filing_index_url, href))
+    for _ in range(5):
+        if (url.scheme != 'https' or url.hostname != 'www.sec.gov'
+                or url.port not in (None, 443) or url.username or url.password or url.fragment):
+            raise SECDataError("package link must remain on SEC archives")
+        if url.path not in ('/ixviewer/doc/action', '/ixviewer/ix.html', '/ix', '/ix.html'):
+            break
+        query = parse_qs(url.query, keep_blank_values=True)
+        if set(query) != {'doc'} or len(query['doc']) != 1 or not query['doc'][0]:
+            raise SECDataError("invalid inline viewer document link")
+        url = urlsplit(urljoin(filing.filing_index_url, query['doc'][0]))
+    else:
+        raise SECDataError("nested inline viewer document link")
+    match = re.fullmatch(r'/Archives/edgar/data/([0-9]{1,10})/([0-9]{18})/([^/]+)', url.path)
+    if not match or match[2] != filing.accession_number.replace('-', '') or url.query:
+        raise SECDataError("document link is outside expected accession")
+    issuer, linked = int(filing.company_cik), int(match[1])
+    if linked != issuer and not (directory_verified and {issuer, linked} <= registrants):
+        raise SECDataError("document link CIK is not a verified co-registrant")
+    name = _filename(unquote(match[3]))
+    if name not in names:
+        raise SECIncompletePackageError("document tables and directory are inconsistent")
+    return name
+
+
+def _registrant_ciks(soup):
+    """Read only explicitly labelled filer identity blocks, not arbitrary CIK text."""
+    registrants = set()
+    for block in soup.select('.companyInfo .companyName'):
+        text = block.get_text(' ', strip=True)
+        if '(Filer)' not in text:
+            continue
+        match = re.search(r'\bCIK\s*:\s*([0-9]{1,10})\b', text)
+        if match and int(match[1]):
+            registrants.add(int(match[1]))
+    return registrants
+
+
 def parse_filing_index(filing: Filing, html: bytes, directory_payload) -> FilingIndex:
     """Require consistent HTML document tables and directory snapshot.
 
@@ -79,6 +124,7 @@ def parse_filing_index(filing: Filing, html: bytes, directory_payload) -> Filing
             raise SECDataError("invalid directory item")
         names.add(_filename(item.get('name')))
     soup = BeautifulSoup(html, 'html.parser')
+    registrants = _registrant_ciks(soup)
     types = {}
     descriptions = {}
     table_count = 0
@@ -101,7 +147,13 @@ def parse_filing_index(filing: Filing, html: bytes, directory_payload) -> Filing
             description = (cells[headers.index('description')].get_text(' ', strip=True) or None
                            if 'description' in headers else None)
             for link in links:
-                name = _link_name(link['href'], filing)
+                try:
+                    name = _index_link_name(link['href'], filing, registrants=registrants, names=names,
+                                            directory_verified=directory.get('name') == expected_path)
+                except SECDataError:
+                    raise
+                except (ValueError, TypeError) as exc:
+                    raise SECDataError("invalid document table link") from exc
                 if name in types and types[name] != document_type:
                     raise SECDataError("conflicting document types")
                 types[name] = document_type
@@ -127,7 +179,6 @@ def parse_filing_index(filing: Filing, html: bytes, directory_payload) -> Filing
         raise SECDataError("document table references index infrastructure")
     documents = tuple(PackageDocument(name, document_url(filing.company_cik, filing.accession_number, name), types.get(name), descriptions.get(name))
                       for name in sorted(names - excluded))
-    import re
     item_sets = []
     item_status = "absent"
     for label in soup.find_all(class_='infoHead'):

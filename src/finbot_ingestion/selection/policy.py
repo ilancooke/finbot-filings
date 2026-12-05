@@ -27,7 +27,9 @@ _SUPPLEMENT = re.compile(r"\b(financial|statistical|earnings)\s+(?:data\s+)?supp
 _GENERIC_RELEASE = re.compile(r"\b(?:press|news|earnings)\s+release\b", re.I)
 _QUARTERLY_SUPPLEMENT = re.compile(r"\bquarterly\s+supplement\b", re.I)
 _RESULTS_DOCUMENT = re.compile(r"\bsupplement(?:al|ary)\s+sales\s+data\b|\bfinancial\s+statements\b|\bstatements?\s+of\s+(?:earnings|income|operations)\b", re.I)
-_EXHIBIT = re.compile(r"\b(?:Exhibits?|Ex\.?)[\s-]*(99\.\d+\b(?:\s*(?:,\s*(?:and\s+)?|and\s+|&\s*)99\.\d+\b)*)", re.I)
+_EXHIBIT_NUMBER = r"99(?:\.[0-9]+)?(?!\w|\.\w)"
+_EXHIBIT = re.compile(r"\b(?:Exhibits?|Ex\.?)[\s-]*(" + _EXHIBIT_NUMBER
+    + r"(?:\s*(?:,\s*(?:and\s+)?|and\s+|&\s*)" + _EXHIBIT_NUMBER + r")*)", re.I)
 _ITEM_HEADING = re.compile(r"^Item\s+([1-9]\.[0-9]{2})\b", re.I)
 _HEADING_TAGS = ("h1", "h2", "h3", "h4", "h5", "h6", "b", "strong", "p", "div", "td")
 
@@ -85,7 +87,7 @@ def _item_2_02_numbers(soup, content):
     if active:
         sections.append(" ".join(current))
     return frozenset(number for section in sections for match in _EXHIBIT.findall(section)
-                     for number in re.findall(r"99\.\d+", match))
+                     for number in re.findall(_EXHIBIT_NUMBER, match))
 
 
 @dataclass(frozen=True, slots=True)
@@ -168,7 +170,7 @@ def primary_exhibits(filing, content):
     for row in soup.find_all("tr"):
         cells = [cell for cell in row.find_all("td", recursive=False)
                  if cell.get_text(" ", strip=True)]
-        if len(cells) < 2 or not re.fullmatch(r"(?:(?:EX-|Exhibit\s+))?99\.\d+\.?", _normalized(cells[0].get_text(" ", strip=True)), re.I):
+        if len(cells) < 2 or not re.fullmatch(r"(?:(?:EX-|Exhibit\s+))?99(?:\.[0-9]+)?\.?", _normalized(cells[0].get_text(" ", strip=True)), re.I):
             continue
         if any(cell.find("table") for cell in cells):
             continue  # Layout rows must not assign every exhibit's role to every link.

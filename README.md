@@ -19,6 +19,30 @@ See [architecture and contracts](docs/ARCHITECTURE.md),
 short dated verification record; [BACKLOG](docs/BACKLOG.md) tracks remaining
 operational observations and deferred work.
 
+## Co-registrant index and Exhibit 99 fixes (prepared locally)
+
+SEC combined filings can link documents through a different registrant's CIK
+folder. Index enumeration accepts that path only when the expected issuer and
+linked CIK are both explicitly labelled filers in the SEC index, the directory
+identity matches the expected issuer/accession, the accession is exact, and the
+safe filename exists in that directory. HTTPS SEC host/port, bounded viewer
+unwrapping, query and filename checks still apply. Downloads remain canonical
+under the original issuer CIK; ticker and company identity never change.
+This exception applies only to index document-table metadata. Document exhibit
+links and supporting-image references keep their existing issuer-bound rules.
+A shared package establishes membership, not which company's earnings a fact describes.
+
+Bare `Exhibit 99` now participates in the existing earnings routing rules when
+Item 2.02 explicitly references it and the specific attachment has release
+evidence. It is not a wildcard for `99.1` or other exhibits. This is a format
+fix within `earnings-acquisition-v3`; existing blocked/completed checkpoints are
+not reopened automatically. Use a fresh reviewed failed-work plan for retries.
+
+Release notifications compatibility first, then earnings issuer-attribution
+extraction, then this producer. Combined filings are processed automatically
+for the target company with source validation; actual ambiguity or conflicts may
+require downstream review.
+
 ## Install and validate
 
 Python 3.12 or newer is required. From this repository:

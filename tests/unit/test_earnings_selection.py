@@ -104,6 +104,27 @@ def test_generic_exhibit_resolved_by_primary_release_reference():
     assert primary_exhibits(FILING, b'<table><tr><td><a href="https://evil.test/release.htm">Earnings release</a></td></tr></table>') == ExhibitEvidence({})
 
 
+@pytest.mark.parametrize('label', ['99', 'Exhibit 99', 'EX-99'])
+def test_bare_exhibit_99_requires_explicit_results_item_and_specific_release_link(label):
+    parsed = package([('primary.htm', '8-K', 'Primary'), ('release.htm', 'EX-99', 'EX-99')])
+    release = next(d for d in parsed.documents if d.filename == 'release.htm')
+    content = (f'<p>Item 2.02 Results of Operations and Financial Condition</p>'
+        f'<p>Our results release is attached as Exhibit 99.</p>'
+        f'<p>Item 9.01 Exhibits</p><table><tr><td>{label}</td>'
+        '<td><a href="release.htm">Press Release.</a></td></tr></table>').encode()
+    references = primary_exhibits(FILING, content)
+    assert references.item_2_02_numbers == {'99'}
+    assert document_decision(FILING, parsed, release, references=references) == Decision('SELECT', 'earnings_release')
+    unrelated = content.replace(b'Item 2.02', b'Item 8.01')
+    assert document_decision(FILING, parsed, release, references=primary_exhibits(FILING, unrelated)).outcome == 'UNRESOLVED'
+
+
+@pytest.mark.parametrize('number', ['990', '99.10', '99x', '99.1x'])
+def test_bare_exhibit_reference_does_not_match_other_numbers(number):
+    content = f'<p>Item 2.02 Results</p><p>See Exhibit {number}.</p>'.encode()
+    assert '99' not in primary_exhibits(FILING, content).item_2_02_numbers
+
+
 def test_combined_or_conflicting_roles_are_unresolved():
     parsed = package([('primary.htm', '8-K', 'Primary'), ('mixed.pdf', 'EX-99.1', 'Earnings release and presentation')])
     assert document_decision(FILING, parsed, parsed.documents[0]).outcome == 'UNRESOLVED'  # sorted: mixed first
