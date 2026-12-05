@@ -29,12 +29,12 @@ class ArtifactDownloader:
             raise ValueError("routing bytes disagree with the artifact URL or size bound")
         if required_image:
             content = downloaded.content
-            suffix = artifact.filename.lower().rsplit(".", 1)[-1]
-            valid = ((suffix in {"jpg", "jpeg"} and content.startswith(b"\xff\xd8\xff"))
-                     or (suffix == "png" and content.startswith(b"\x89PNG\r\n\x1a\n"))
-                     or (suffix == "gif" and content.startswith((b"GIF87a", b"GIF89a"))))
-            if len(content) > MAX_IMAGE_BYTES or not valid:
-                raise SECDataError("supporting image bytes disagree with the raster format or byte bound")
+            if len(content) > MAX_IMAGE_BYTES:
+                raise SECDataError("supporting image exceeds byte bound")
+            # SEC can serve PNG bytes under a .jpg name and image/jpeg header.
+            # Preserve both as provenance; consumers verify the actual encoding.
+            if not content.startswith((b"\xff\xd8\xff", b"\x89PNG\r\n\x1a\n", b"GIF87a", b"GIF89a")):
+                raise SECDataError("supporting image has an unsupported raster signature")
         if (artifact.filename.lower().endswith((".htm", ".html"))
                 and image_only_html(downloaded.content)):
             LOGGER.info("Selected HTML relies on supporting images", extra={

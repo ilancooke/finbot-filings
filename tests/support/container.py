@@ -1,4 +1,4 @@
-"""Reusable offline container test support."""
+"""Offline AWS image checks and native subprocess test support."""
 
 from contextlib import contextmanager
 from pathlib import Path
@@ -13,7 +13,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 HARNESS = ROOT / "tests/container"
-IMAGE = os.environ.get("FINBOT_CONTAINER_IMAGE", "finbot-ingestion:local")
+IMAGE = os.environ.get("FINBOT_CONTAINER_IMAGE", "finbot-ingestion:ci")
 ENV = {
     "SEC_USER_AGENT": "Finbot fixture fixture@example.invalid", "AWS_REGION": "us-east-1",
     "AWS_ACCESS_KEY_ID": "testing", "AWS_SECRET_ACCESS_KEY": "testing",
@@ -44,8 +44,8 @@ def command_environment(tmp_path):
 
 @pytest.fixture
 def docker():
-    if os.environ.get("FINBOT_CONTAINER_TESTS") != "1":
-        pytest.skip("Docker lifecycle tests require FINBOT_CONTAINER_TESTS=1 and a rebuilt image")
+    if os.environ.get("GITHUB_ACTIONS") != "true" or os.environ.get("FINBOT_CONTAINER_TESTS") != "1":
+        pytest.skip("AWS Fargate image checks run only in hosted GitHub CI")
     run("docker", "image", "inspect", IMAGE)
     return lambda *args, **kwargs: run("docker", *args, **kwargs)
 

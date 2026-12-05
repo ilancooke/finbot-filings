@@ -49,7 +49,7 @@ jobs:
         run: |
           .venv/bin/python scripts/install_actionlint.py "$RUNNER_TEMP/finbot-tools"
           "$RUNNER_TEMP/finbot-tools/actionlint" -shellcheck= -pyflakes=
-      - name: Target image and offline lifecycle
+      - name: AWS Fargate image and offline runtime validation
         id: image
         run: |
           docker build --platform linux/arm64 --provenance=false -t finbot-ingestion:ci .

@@ -138,7 +138,13 @@ the existing configurable 64-MiB maximum. No permanent body cache or transformed
 source is introduced. Incomplete enumeration retries can repeat source inspection;
 publication retries never redownload stored members. Required images are ordinary
 artifacts with SELECT/supporting_content_image checkpoints, limited to 128 per
-filing and 8 MiB per image. JPEG/PNG/GIF signatures must match filename format.
+filing and 8 MiB per image. Bytes must have a JPEG/PNG/GIF signature; the encoding
+need not match the raster filename suffix or response MIME type. SEC sources can
+serve valid PNGs under `.jpg` names with `image/jpeg` headers. Preserve original
+names, bytes and response content types as provenance. Ingestion checks signatures
+without adding a decoder dependency; consumers verify integrity, animation and
+pixel bounds and use the detected format for model inputs. Unsupported signatures
+and exceeded byte bounds have separate terminal error messages.
 All selected image objects/checkpoints must exist before FilingReady publication.
 The original HTML's image references retain document association and page order.
 

@@ -32,7 +32,7 @@ python3.12 -m venv .venv
 ```
 
 Routine tests block network access and use temporary data, fake transports and
-SDK Stubber/stateful clients. Docker lifecycle tests are separately enabled below.
+SDK Stubber/stateful clients. AWS image checks run separately in hosted CI.
 `build` creates an sdist and a wheel under ignored `dist/`. Runtime dependencies
 include Boto3, requests, BeautifulSoup, exchange-calendars, `yfinance==1.7.0`
 and `curl_cffi==0.16.3`. The calendar libraries need pandas, NumPy, lxml and timezone
@@ -50,14 +50,13 @@ Tests are grouped by current responsibility rather than migration phase:
 - `tests/support/`: reusable fakes, builders and runtime setup; test modules do not
   import other test modules. Shared integration fixtures are registered in
   `tests/integration/conftest.py`.
-- `tests/container/`: mounted subprocess/container harness; never installed in the
-  production image. The nine opt-in cases live in
-  `tests/integration/test_container_lifecycle.py`.
+- `tests/container/`: test-only subprocess guards and AWS image fixtures, never
+  installed in the production image. Image lifecycle cases run only in hosted CI.
 - `infra/cdk/tests/`: independent infrastructure and workflow checks, run with the
   CDK virtual environment.
 
 The application network guard and dummy AWS credentials are centralized in
-`tests/conftest.py`. Subprocess/container and infrastructure guards remain independent.
+`tests/conftest.py`. Subprocess, AWS image and infrastructure guards remain independent.
 Yahoo no-backoff fixtures apply only to their synthetic-boundary consumers.
 Tests can run individually, for example:
 
@@ -155,57 +154,31 @@ transaction token is unused by this loader. The running service picks up additio
 on its normal reload without a release or restart. This is a local operator tool,
 excluded from the production image. See [company operations](docs/DEPLOYMENT.md#company-universe).
 
-## Container workflow
+## AWS Fargate image pipeline
 
-Build again after application, dependency or image-configuration changes:
+Production remains an AWS ECS/Fargate worker. The Dockerfile and `.dockerignore`
+exist for that deployment. Hosted GitHub CI builds the Linux ARM64 image, checks
+its installation, native dependencies, runtime lifecycle and heartbeat-volume
+permissions offline, then transfers that exact image to the AWS release job.
+Local Docker/homelab execution is retired; no Docker installation is needed for
+native development or the normal Python test suite.
 
-```bash
-docker build -t finbot-ingestion:local .
-docker run --rm --network none finbot-ingestion:local --help
-docker run --rm --network none finbot-ingestion:local --health-check
-```
+The image installs a wheel in Python 3.12 slim Linux, runs as UID/GID 10001 and
+starts `python -m finbot_ingestion.main` as PID 1. Its root filesystem is read-only;
+`/tmp` holds the atomic heartbeat. It exposes no inbound port. Tests, build sources,
+credentials and shared data are excluded from the production image.
 
-The final command returns one because that new container has no runtime heartbeat.
-The image installs a wheel in Python 3.12 slim Linux, runs as UID/GID 10001, and
-starts `python -m finbot_ingestion.main` directly as PID 1. It contains runtime
-dependencies and timezone data; tests, build sources, credentials and shared data
-are excluded. It exposes no inbound port. `/tmp` holds the atomic heartbeat.
-
-SIGTERM/SIGINT stops poll producers and all new SEC and Yahoo HTTP admissions,
-including authentication, retries and redirects. In-flight I/O and safe checkpoints can finish within the
-existing cleanup procedure; queued SEC work remains recoverable. Bounded queues
-drain within the configured grace, then remaining tasks cancel cooperatively. Blocking
-HTTP/SDK calls finish before clients close. The default 30-second drain grace is
-not a hard bound on total cleanup; Docker's stop timeout is separate. Forced
+SIGTERM/SIGINT stops poll producers and new SEC/Yahoo admissions. In-flight I/O
+and safe checkpoints finish under the existing bounded cleanup policy. Forced
 termination leaves interrupted work recoverable from durable checkpoints.
 
-The image health check uses the local heartbeat every 30 seconds, with a five-second
-command timeout, 120-second startup allowance and three retries. It checks liveness,
-not full calendar readiness. Placeholder/stale calendar state remains visible in
-health output and metrics. The CDK ECS health check uses a 300-second startup
-allowance for its 150-second SEC quiet period; local startup defaults to no delay.
+The ECS health check reads the local heartbeat every 30 seconds, with a five-second
+timeout, three retries and a 300-second startup allowance for the SEC quiet period.
+It checks liveness; calendar readiness and outages have separate metrics/alarms.
 
-## Offline container validation
-
-After rebuilding the image, run:
-
-```bash
-FINBOT_CONTAINER_TESTS=1 FINBOT_CONTAINER_IMAGE=finbot-ingestion:local \
-  .venv/bin/python -m pytest -q tests/integration/test_container_lifecycle.py -m container
-```
-
-Docker must be accessible from the execution environment. Opted-in tests fail if
-Docker/the image is unavailable; ordinary pytest clearly skips these nine cases.
-They mount a test-only startup shim and reusable stateful boundaries outside the
-image, leaving the production entry point, configuration, real SEC limiter,
-repositories and supervision intact. Containers have `--network none`, dummy
-credentials, read-only filesystems and temporary fixture state. Tests cover
-installed imports/dependencies, health, PID 1, SIGTERM/SIGINT, original bytes and
-publication, blocked I/O cleanup and unexpected required-loop failure/return.
-Yahoo cases exercise the installed factory through synthetic native-HTTP responses,
-private writable caches and shutdown during a blocked calendar request.
-An installed 6-K case also verifies earnings-only acquisition, primary-byte reuse
-and metadata-only publication. No mock-mode switch is shipped in the application.
+Image lifecycle fixtures are CI-only AWS artifact checks. The normal native suite
+skips them. Update source and push through the reviewed CI/release workflow to
+rebuild and validate the production image; no workstation image build is required.
 
 ## Acquisition and durable contracts
 
@@ -258,6 +231,13 @@ structural acquisition, with no OCR or financial-value extraction. See
 consumer compatibility and temporary HTML spooling. Legitimate selected text
 releases are allowed. Unresolved exhibit roles are logged and skipped while clear
 selected documents proceed.
+
+Supporting images are admitted by JPEG/PNG/GIF byte signatures within the 8-MiB
+limit. The SEC can serve PNG bytes with a `.jpg` filename and `image/jpeg` header;
+these are accepted without conversion. Original filenames, response content types
+and bytes remain unchanged. Consumers must verify the actual encoding rather than
+infer it from those labels. Deploy the compatible earnings consumer before this
+producer update; existing terminal failures need separate targeted recovery.
 Primary routing/text inspection is limited to 4 MiB; larger/unsupported layouts
 stay unresolved. Acquisition still permits selected documents up to 64 MiB.
 

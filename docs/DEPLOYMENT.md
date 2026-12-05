@@ -30,6 +30,25 @@ owners; do not change the baseline variable to each GitHub-created revision.
 
 ## FilingReady rollout
 
+### Raster encoding compatibility update (2026-12-05)
+
+First release the notifications schema accepting preparation v1/v2, then deploy
+`finbot-earnings` configuration `eps-openai-luna-v6-v2` before releasing
+the ingestion validator that accepts supported raster bytes under mismatched
+image filenames/headers. The old consumer rejects these otherwise-valid images.
+Keep original source metadata and objects; no storage/schema migration is needed.
+
+The validator change prevents new format-mismatch failures. It does not clear
+existing terminal `ACQUIRE` checkpoints. Review those exact records and preserve
+their failure evidence before a separate targeted recovery. Blind SQS redrive
+does not reset terminal state. The supporting-image helper below repairs prior
+membership omissions; it is not a reset tool for these terminal failures.
+Do not purge the failed-work queue or reset the discovery cutoff. Validate a
+recovered complete filing through readiness, extraction and notification before
+expanding recovery. Enumeration/link failures are outside this repair.
+
+### Original FilingReady rollout
+
 ADRs 019–020 replace per-document events with `filing.ready` / `1.0` on the new
 `finbot-prod-filing-ready` SNS topic. This release changes application configuration
 and state/runtime infrastructure. Use the following order; do not deploy the new
@@ -91,8 +110,8 @@ tracked separately. The helper is intentionally scoped to ASML
 `0000731766-26-000255`, and CMC `0000022444-26-000065`.
 
 1. Review/commit the changes in finbot-filings, finbot-earnings and
-   finbot-filing-evals. Pass each repository's checks. Rebuild ingestion and run
-   its offline container lifecycle suite. Build the earnings Lambda asset with
+   finbot-filing-evals. Pass each repository's checks. Rebuild and validate ingestion
+   through its hosted-CI AWS Fargate image pipeline. Build the earnings Lambda asset with
    its pinned Linux Pillow wheel. Deploy/update compatible downstream consumers
    before allowing image-bearing events; preserve the current disabled queue
    setting unless separately activating that service.
@@ -394,7 +413,7 @@ not make construct renaming/resource replacement safe.
    npm run cdk -- deploy PREFIX-ENV-state --exclusively --profile default
    ```
 
-4. Build/test the Linux ARM64 image using [container checks](../README.md#offline-container-validation).
+4. Build/test the Linux ARM64 image using the [hosted-CI AWS image pipeline](../README.md#aws-fargate-image-pipeline).
    Publish an immutable tag to application ECR with `--provenance=false` for the
    single-platform manifest; record registry digest and scan findings.
 5. Save the digest in tracked production config, review/deploy runtime using the same pattern.
@@ -716,7 +735,7 @@ reliability or worst-case memory. Record unresolved findings in [BACKLOG](BACKLO
 
 [ADR 008](DECISIONS.md#adr-008): active count one, min/max 0/100, stop timeout 120s,
 SEC quiet period 150s, ECS health allowance 300s, 30s checks/5s timeout/three retries.
-Local Docker uses zero quiet delay/120s allowance. Calendar outages alarm separately
+Native development uses zero quiet delay; production ECS startup allowances remain unchanged. Calendar outages alarm separately
 from live process health. Recovery can miss earnings latency goals; measure ARCH-001.
 
 Set ignored `alarm_email` for a retained managed SNS subscription/topic, or
@@ -1018,7 +1037,7 @@ schema migration or infrastructure change is required for the helper.
 
 ADR 013 authorizes the October 2026 layout transition. Repeating a destructive
 reset requires a new explicit operator scope. Validate the application/CDK tests,
-ARM64 image, offline container lifecycle and template diff first. Pause GitHub
+ARM64 image in hosted CI, its offline AWS runtime checks and template diff first. Pause GitHub
 delivery, verify no release is running, stop/wait for actual STOPPED tasks, then
 stage the compatible image and cutoff with CDK at desired zero. Update the saved
 GitHub baseline ARN. Do not activate an earlier image against the new layout.

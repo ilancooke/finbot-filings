@@ -24,7 +24,7 @@ active windows saturate the budget or a global feed becomes operationally simple
 ## ADR 002 — One continuously running ECS/Fargate task
 
 **Accepted.** Run one Fargate task with in-memory schedules, queues and a process
-limiter. Retain local Docker execution for development. A long-running worker fits
+limiter. Local Docker execution for development is retired (2026-12-05); use native Python. A long-running worker fits
 the polling workload without Lambda/EventBridge orchestration or homelab operation.
 
 One task limits availability/throughput and has continuous baseline cost. Revisit
@@ -206,6 +206,14 @@ releases are allowed. Routing is structural, with no LLM, OCR or financial-value
 extraction. Preserve policy/skip/unresolved reasons in existing checkpoints/logs;
 no separate manifest/review store is needed. Selected documents retain the 64-MiB
 acquisition limit; primary routing inspection is bounded to 4 MiB.
+
+Update (2026-12-05): supporting raster acquisition accepts JPEG/PNG/GIF signatures
+independently of original raster suffix/response MIME. Real SEC sources supplied
+valid PNGs with `.jpg` filenames and JPEG headers. Preserve those source labels
+and original bytes; consumers verify actual encoding and use its model MIME.
+This supersedes the filename/signature agreement rule without widening selection
+or size bounds. Deploy the compatible consumer first; terminal records require
+separate reviewed recovery.
 
 Update (2026-10-21): the linked-image exclusion is superseded only for supporting
 rasters of already-selected HTML, as specified in ARCHITECTURE.md's Supporting

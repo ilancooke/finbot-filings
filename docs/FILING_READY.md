@@ -41,7 +41,7 @@ timestamps have one representation for snapshot hashing.
 | `s3_uri` | String | Required; canonical upstream stored-object reference |
 | `size_bytes` | Integer | Required; nonnegative stored byte count |
 | `document_type` | String | Optional; omit when unknown |
-| `content_type` | String | Optional; omit when unknown |
+| `content_type` | String | Optional original response content type; omit when unknown |
 
 There is no redundant artifact count. Unknown optional values are omitted, not
 null. Every artifact must belong to the envelope's filing and company; artifact
@@ -54,6 +54,13 @@ references identify parent documents and page order. Consumers must distinguish
 supporting rasters from standalone documents and apply separate bounds. This
 extends selected membership without changing schema 1.0. Image-unaware consumers
 must be updated before activating the supporting-images producer release.
+
+Raster filename suffixes and response content types are source labels, not a
+guarantee of encoding. A `.jpg` / `image/jpeg` artifact may contain valid PNG
+bytes. Consumers must identify and verify the supported encoding from the original
+bytes and apply their image bounds. Do not rename, convert or replace original
+artifacts to reconcile source labels. The envelope schema and snapshot identity
+rules are unchanged.
 
 ### Readiness guarantees expected by the consumer
 
@@ -156,7 +163,7 @@ DynamoDB records retain the existing 400-KB validation. A manifest that exceeds 
 bound fails explicitly; it is never truncated or split into file notifications.
 
 Update/restart the dashboard reader before releasing this ingestion version.
-Use normal offline tests, rebuilt ARM64 container checks and application delivery.
+Use normal offline tests, hosted-CI ARM64 AWS image checks and application delivery.
 The topic rename requires state/runtime CDK deployment as described in
 [DEPLOYMENT](DEPLOYMENT.md#filingready-rollout). The old topic and export remain
 during cutover; subscriptions do not move automatically. No data reset, cutoff

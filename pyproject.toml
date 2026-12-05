@@ -29,4 +29,4 @@ include = ["finbot_ingestion*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["container: opt-in Docker lifecycle tests (FINBOT_CONTAINER_TESTS=1)"]
+markers = ["container: hosted-CI-only AWS Fargate image checks"]
