@@ -85,6 +85,17 @@ accession paths and collapses compatible duplicate references. A missing primary
 name resolves only when one document matches the filing form. Missing, empty or
 inconsistent snapshots fail explicitly and are retried.
 
+The complete-submission files archive is optional index infrastructure. Ignore
+only a row whose description normalizes to `Complete submission files archive`,
+sequence and type are blank, and sole validated link names the current dashed
+accession plus `.zip`. SEC host, path, safe-filename and co-registrant checks run
+before recognition. The recognized archive is not required in directory JSON
+and is excluded from package documents/artifacts even if listed. A conflicting
+filed-document role fails explicitly; the declared primary can never be ignored.
+This is not a general ZIP exemption: other document links retain membership and
+metadata checks, and required supporting images remain unchanged. Acquisition
+selection and `earnings-acquisition-v3` admission are unchanged.
+
 Descriptions and safe primary-report exhibit references determine release and
 supplement roles; neither EX-99.1 nor EX-99.x alone proves eligibility. Attachment
 routing uses SEC index descriptions, one-exhibit table rows and each

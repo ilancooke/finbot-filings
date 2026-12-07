@@ -59,11 +59,12 @@ def _link_name(href, filing):
     return _filename(unquote(url.path[len(prefix):]))
 
 
-def _index_link_name(href, filing, *, registrants, names, directory_verified):
+def _index_link_name(href, filing, *, registrants, directory_verified):
     """Recognize co-filer aliases only in verified SEC index document tables.
 
-    Return a basename, never an alternate download location. Document/image
-    routing continues to use the issuer-bound `_link_name` above.
+    Return a basename, never an alternate download location. The caller checks
+    directory membership after recognizing submission-archive infrastructure.
+    Document/image routing continues to use the issuer-bound `_link_name` above.
     """
     url = urlsplit(urljoin(filing.filing_index_url, href))
     for _ in range(5):
@@ -84,10 +85,7 @@ def _index_link_name(href, filing, *, registrants, names, directory_verified):
     issuer, linked = int(filing.company_cik), int(match[1])
     if linked != issuer and not (directory_verified and {issuer, linked} <= registrants):
         raise SECDataError("document link CIK is not a verified co-registrant")
-    name = _filename(unquote(match[3]))
-    if name not in names:
-        raise SECIncompletePackageError("document tables and directory are inconsistent")
-    return name
+    return _filename(unquote(match[3]))
 
 
 def _registrant_ciks(soup):
@@ -127,6 +125,7 @@ def parse_filing_index(filing: Filing, html: bytes, directory_payload) -> Filing
     registrants = _registrant_ciks(soup)
     types = {}
     descriptions = {}
+    submission_archives = set()
     table_count = 0
     for table in soup.find_all('table'):
         headers = [h.get_text(' ', strip=True).lower() for h in table.find_all('th')]
@@ -146,20 +145,33 @@ def parse_filing_index(filing: Filing, html: bytes, directory_payload) -> Filing
             document_type = cells[headers.index('type')].get_text(' ', strip=True) or None
             description = (cells[headers.index('description')].get_text(' ', strip=True) or None
                            if 'description' in headers else None)
+            row_names = []
             for link in links:
                 try:
-                    name = _index_link_name(link['href'], filing, registrants=registrants, names=names,
-                                            directory_verified=directory.get('name') == expected_path)
+                    row_names.append(_index_link_name(link['href'], filing, registrants=registrants,
+                        directory_verified=directory.get('name') == expected_path))
                 except SECDataError:
                     raise
                 except (ValueError, TypeError) as exc:
                     raise SECDataError("invalid document table link") from exc
+            sequence = cells[headers.index('seq')].get_text(' ', strip=True) if 'seq' in headers else None
+            archive = f'{filing.accession_number}.zip'
+            if (sequence == '' and document_type is None
+                    and ' '.join((description or '').split()).casefold() == 'complete submission files archive'
+                    and row_names == [archive] and archive != filing.primary_document_name):
+                submission_archives.add(archive)
+                continue
+            for name in row_names:
+                if name not in names:
+                    raise SECIncompletePackageError("document tables and directory are inconsistent")
                 if name in types and types[name] != document_type:
                     raise SECDataError("conflicting document types")
                 types[name] = document_type
                 if name in descriptions and descriptions[name] != description:
                     raise SECDataError("conflicting document descriptions")
                 descriptions[name] = description
+    if submission_archives & set(types):
+        raise SECDataError("submission archive conflicts with a document row")
     if not table_count or not types:
         raise SECIncompletePackageError("missing document tables")
     if not set(types) <= names:
@@ -178,7 +190,7 @@ def parse_filing_index(filing: Filing, html: bytes, directory_payload) -> Filing
     if excluded & set(types):
         raise SECDataError("document table references index infrastructure")
     documents = tuple(PackageDocument(name, document_url(filing.company_cik, filing.accession_number, name), types.get(name), descriptions.get(name))
-                      for name in sorted(names - excluded))
+                      for name in sorted(names - excluded - submission_archives))
     item_sets = []
     item_status = "absent"
     for label in soup.find_all(class_='infoHead'):

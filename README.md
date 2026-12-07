@@ -222,6 +222,13 @@ Ticker is convenience metadata; CIK normalizes to ten digits. Relevant forms are
 `8-K`, `10-Q`, `10-K`, `6-K` and their `/A` amendments. Accessions retain dashed identity;
 SEC archive URLs use numeric CIK and dash-free accession path components.
 
+The SEC's complete-submission ZIP is an optional bundle, not an individual filing
+document. Enumeration ignores its explicitly labelled, unsequenced and untyped
+archive row only when the validated link names this accession's exact `.zip`.
+It is not acquired, whether or not the directory lists it. Other document rows
+still require directory membership; primary, exhibit and supporting-image checks
+are unchanged. Other ZIP files do not receive this exception.
+
 `filed_at` is SEC `acceptanceDateTime`, normalized to UTC, rather than a measured
 public-availability instant. Missing, invalid or naive acceptance timestamps fail;
 filing/report dates never substitute. Parsing returns all supported recent rows

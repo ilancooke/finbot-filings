@@ -576,3 +576,25 @@ startup quiet period and 300-second health startup allowance. Infrastructure,
 incompatible configuration/schema migrations and recovery operations retain their
 separate maintenance runbooks. Applying saved GitHub settings is a one-time rollout
 step, separate from committing this code; no AWS infrastructure change is needed.
+
+
+<a id="adr-026"></a>
+## ADR 026 — Exclude optional complete-submission archives from enumeration
+
+**Accepted 2026-12-07; implemented locally, production delivery pending.**
+The SEC filing index may advertise a complete-submission ZIP absent from its
+accession directory JSON. Requiring directory membership for that convenience
+bundle can exhaust enumeration retries even when individual documents are present.
+
+Recognize only the explicitly labelled `Complete submission files archive` row,
+with blank sequence/type and one validated link naming this accession's exact
+`.zip`. Keep SEC URL/accession/issuer and safe-filename validation before the
+exception. Exclude that bundle from package documents and acquisition whether
+present or absent in the directory. Do not exempt other ZIPs, hide a declared
+primary or accept conflicting archive/document roles. Keep actual document
+membership, supporting-image completeness and earnings admission unchanged.
+
+No archive download/extraction path, new resources, selection-policy migration or
+automatic checkpoint reopening is introduced. Use the normal application release
+and separately reviewed failed-work retry/acknowledgment procedure. Revisit if a
+future archival or acquisition requirement explicitly needs submission bundles.

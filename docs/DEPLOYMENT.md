@@ -851,6 +851,32 @@ Selection logs use `operation=acquisition_selection`,
 `possible_image_only_content` need review; they are not terminal download failures.
 Clear selected documents can proceed with unresolved attachments omitted.
 
+### Optional submission archive handling
+
+The parser fix for optional complete-submission archives is implemented locally;
+production delivery and existing terminal-work recovery are separate steps.
+On 2026-12-07, ERIC `0001628280-26-077617` reproduced
+`SECIncompletePackageError: document tables and directory are inconsistent`:
+the filing index linked its complete-submission ZIP but directory HTML/JSON did
+not list it. The actual primary, exhibit, image and submission TXT were present.
+Captured pages and offline replay are outside Git under
+`investigations/2026-12-07-incomplete-package` at the workspace root.
+
+Local verification passed 1,089 tests, including 33 archive-row regressions;
+nine hosted Fargate image checks were skipped locally. Compilation, package build
+and diff checks passed. The captured original index now enumerates successfully,
+and adding the archive to its directory produces the same package. The replay
+made no SEC requests, AWS writes or downstream model calls. Production image
+build/validation remains in hosted CI.
+
+Release the parser through normal CI/Fargate delivery and verify the running
+image before targeted retry. Capture and preview current failure reports with
+the failed-work operator, then select only reviewed `ENUMERATE` failures caused
+by this archive-row shape. Deployment does not reopen terminal checkpoints.
+After recovery, inspect normal selection/publication state before acknowledgment;
+enumeration alone does not establish earnings eligibility. Do not reset counters,
+purge reports, force publication or reopen unrelated work.
+
 ## Calendar alarm investigation (2026-10-16 UTC)
 
 The last successful full Yahoo refresh completed `2026-10-13T14:48:45.962504Z`
