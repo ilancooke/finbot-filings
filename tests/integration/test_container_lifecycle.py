@@ -12,6 +12,7 @@ from tests.support.container import (
     read_json,
     trace,
     final_result,
+    assert_complete_six_k_result,
     until,
 )
 
@@ -154,20 +155,10 @@ def test_installed_yahoo_shutdown_waits_for_http_without_new_admissions(docker):
 
 
 @pytest.mark.container
-def test_installed_6k_pipeline_stores_routing_bytes_once_and_publishes(docker):
+def test_installed_6k_pipeline_publishes_complete_content_once(docker):
     with fixture_container(docker, 'six_k') as name:
         until(lambda: sum(t.get('operation') == 'Publish' for t in trace(docker, name)) == 1, docker, name)
         docker('kill', '--signal', 'SIGTERM', name)
         assert docker('wait', name).stdout.strip() == '0', docker('logs', name).stderr
         result = final_result(docker, name)
-        assert {row['filename'] for row in result['tables']} == {'Primary.htm', 'release.htm'}
-        assert all(row['form_type'] == '6-K' and row['published_at'] for row in result['tables'])
-        assert len(result['events']) == 1 and len(result['events'][0]['artifacts']) == 2
-        assert all(event['form_type'] == '6-K' and event['event_type'] == 'filing.ready' for event in result['events'])
-        urls = [entry['url'] for entry in result['trace'] if entry['kind'] == 'sec']
-        assert sum(url.endswith('/Primary.htm') for url in urls) == 1
-        assert sum(url.endswith('/release.htm') for url in urls) == 1
-        assert not any(url.endswith(('Slides.PDF', 'graphic.jpg')) for url in urls)
-        assert any(bytes.fromhex(value).startswith(b'<h1>Form 6-K') for value in result['objects'])
-        assert any(bytes.fromhex(value).startswith(b'<h1>Issuer reports quarterly') for value in result['objects'])
-        assert not result['health_exists']
+        assert_complete_six_k_result(result)

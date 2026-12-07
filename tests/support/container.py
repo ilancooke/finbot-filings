@@ -90,6 +90,27 @@ def final_result(docker, name):
                           for line in logs.splitlines() if line.startswith("FINBOT_FIXTURE_RESULT=")))
 
 
+def assert_complete_six_k_result(result):
+    """One contract shared by native replay and hosted installed-image checks."""
+    expected = {'Primary.htm', 'release.htm', 'Slides.PDF'}
+    assert {row['filename'] for row in result['tables']} == expected
+    assert len(result['tables']) == len(result['objects']) == len(expected)
+    assert all(row['form_type'] == '6-K' and row['published_at'] for row in result['tables'])
+    assert len(result['events']) == 1
+    event = result['events'][0]
+    assert event['form_type'] == '6-K' and event['event_type'] == 'filing.ready'
+    assert {member['filename'] for member in event['artifacts']} == expected
+    assert len(event['artifacts']) == len(expected)
+    urls = [entry['url'] for entry in result['trace'] if entry['kind'] == 'sec']
+    for filename in expected:
+        assert sum(url.endswith('/' + filename) for url in urls) == 1
+    assert not any(url.endswith('/graphic.jpg') for url in urls)
+    assert any(bytes.fromhex(value).startswith(b'<h1>Form 6-K') for value in result['objects'])
+    assert any(bytes.fromhex(value).startswith(b'<h1>Issuer reports quarterly') for value in result['objects'])
+    assert b'\x00SEC\xff\r\noriginal'.hex() in result['objects']  # Original PDF fixture bytes.
+    assert not result['health_exists']
+
+
 def until(predicate, docker, name, timeout=20):
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
