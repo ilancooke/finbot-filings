@@ -9,7 +9,8 @@ from tempfile import TemporaryDirectory
 
 from finbot_ingestion.selection.policy import (POLICY_VERSION, POLICY_UPGRADES, Decision,
     MAX_ROUTING_PARSE_BYTES, document_decision, primary_exhibits, primary_items)
-from finbot_ingestion.selection.six_k import SIX_K_FORMS, inspection_candidates, select_six_k
+from finbot_ingestion.selection.six_k import SIX_K_FORMS, select_six_k
+from finbot_ingestion.selection.legacy_six_k import inspection_candidates, select_six_k as legacy_six_k
 from finbot_ingestion.sec.errors import SECDocumentTooLarge
 from finbot_ingestion.sec.client import DownloadedDocument
 from finbot_ingestion.sec.errors import SECDataError
@@ -118,10 +119,13 @@ class DiscoveryService:
                 try:
                     package = await self.execution.call(self.sec.get_filing_index, filing=filing)
                     decisions, primary_bytes, routing_downloads = None, None, {}
+                    selection_version = (progress.selection_policy if filing.form_type in SIX_K_FORMS
+                        and progress.selection_policy == "earnings-acquisition-v3"
+                        and progress.selection_decision == "SELECT" else POLICY_VERSION)
                     if self.selection is not None:
                         admission, decisions, primary_bytes = await self.select_package(
                             filing, package, progress, routing_downloads=routing_downloads)
-                        await self._record(self.filings, accession_number, admission)
+                        await self._record(self.filings, accession_number, admission, policy_version=selection_version)
                         if not admission.selected:
                             return EnumerationResult(Outcome.SKIPPED)
                     with TemporaryDirectory(prefix="finbot-html-") as spool:
@@ -133,7 +137,8 @@ class DiscoveryService:
                             staged = await self._supporting_images(filing, package, decisions, available, Path(spool))
                             self._remember(filing, decisions)
                             for document in package.documents:
-                                self._log(filing, decisions[document.filename], filename=document.filename)
+                                self._log(filing, decisions[document.filename], filename=document.filename,
+                                    policy_version=selection_version)
                             package = replace(package, documents=tuple(d for d in package.documents if decisions[d.filename].selected))
                         children = package.artifacts(filing, discovered_at=self.control.now())
                         completed_at = self.control.now()
@@ -142,7 +147,8 @@ class DiscoveryService:
                             operation="persist_package", identity=accession_number)
                         if decisions is not None:
                             for child in children:
-                                await self._record(self.artifacts, child.artifact_id, decisions[child.filename])
+                                await self._record(self.artifacts, child.artifact_id, decisions[child.filename],
+                                    policy_version=selection_version)
                             # Spool one body at a time: all selected HTML is inspected
                             # before membership freezes, without retaining a package
                             # of large reports in memory or downloading it twice.
@@ -170,19 +176,19 @@ class DiscoveryService:
                         return EnumerationResult(Outcome.TERMINAL)
                     await self.control.backoff(durable.failures("ENUMERATE"))
 
-    def _log(self, filing, decision, *, filename=None):
+    def _log(self, filing, decision, *, filename=None, policy_version=POLICY_VERSION):
         LOGGER.log(logging.WARNING if decision.outcome == "UNRESOLVED" else logging.INFO,
             "Acquisition selection", extra={"operation": "acquisition_selection",
                 "cik": filing.company_cik, "accession_number": filing.accession_number,
                 "artifact_id": filing.accession_number + "/" + filename if filename else None,
-                "policy_version": POLICY_VERSION, "reason": decision.reason,
+                "policy_version": policy_version, "reason": decision.reason,
                 "selection_decision": decision.outcome})
 
     async def _supporting_images(self, filing, package, decisions, available, spool):
         """Expand selected HTML dependencies before the durable enumeration checkpoint."""
         staged, total, images = {}, 0, set()
         for document in package.documents:
-            if not decisions[document.filename].selected or not document.filename.lower().endswith((".htm", ".html")):
+            if not decisions[document.filename].selected or not document.filename.lower().endswith((".htm", ".html", ".xhtml")):
                 continue
             downloaded = available.get(document.filename)
             if downloaded is None:
@@ -208,10 +214,10 @@ class DiscoveryService:
             staged[document.filename] = (path, downloaded.content_type, downloaded.source_url)
         return staged
 
-    async def _record(self, repo, identity, decision):
+    async def _record(self, repo, identity, decision, *, policy_version=POLICY_VERSION):
         at = self.control.now()
         await self.control.checkpoint(lambda: repo.record_selection(identity, decision, at,
-            policy_version=POLICY_VERSION), operation="record_selection", identity=identity)
+            policy_version=policy_version), operation="record_selection", identity=identity)
 
     async def _primary_bytes(self, filing, package, *, routing_only=False):
         from finbot_ingestion.sec.urls import document_url
@@ -228,6 +234,13 @@ class DiscoveryService:
         """Evaluate a package without checkpoint writes (also used by operators)."""
         primary = None
         primary_document = next(d for d in package.documents if d.filename == package.primary_document_name)
+        if (filing.form_type in SIX_K_FORMS and not (progress.selection_policy == "earnings-acquisition-v3"
+                and progress.selection_decision == "SELECT")):
+            scope = self.selection.filing(filing)
+            if not scope.selected:
+                return scope, {}, None
+            admission, decisions = select_six_k(filing, package)
+            return admission, decisions, None
         if not document_decision(filing, package, primary_document).selected:
             admission = Decision("UNRESOLVED", "unsupported_primary_document")
             self._log(filing, admission)
@@ -236,9 +249,9 @@ class DiscoveryService:
             scope = self.selection.filing(filing)
             if scope.reason == "before_live_cutoff":
                 return scope, {}, None
-            if not package.primary_document_name.lower().endswith((".htm", ".html", ".txt", ".pdf")):
+            if not package.primary_document_name.lower().endswith((".htm", ".html", ".xhtml", ".txt", ".pdf")):
                 return Decision("UNRESOLVED", "unsupported_primary_document"), {}, None
-            admission, decisions = select_six_k(filing, package)
+            admission, decisions = legacy_six_k(filing, package)
             if package.primary_document_name.lower().endswith((".htm", ".html", ".txt")):
                 try:
                     primary = await self._primary_bytes(filing, package, routing_only=True)
@@ -247,7 +260,7 @@ class DiscoveryService:
                     # descriptions; unsupported inspection is not workflow failure.
                     primary = None
                 if primary is not None:
-                    admission, decisions = select_six_k(filing, package, primary.content)
+                    admission, decisions = legacy_six_k(filing, package, primary.content)
             if admission.outcome == "UNRESOLVED":
                 content = primary.content if primary is not None else None
                 inspected = {}
@@ -262,7 +275,7 @@ class DiscoveryService:
                         continue
                     inspected[document.filename] = downloaded
                 if inspected:
-                    admission, decisions = select_six_k(filing, package, content,
+                    admission, decisions = legacy_six_k(filing, package, content,
                         attachment_contents={name: value.content for name, value in inspected.items()})
                     if routing_downloads is not None:
                         routing_downloads.update(inspected)
@@ -339,6 +352,16 @@ class DiscoveryService:
             await self._record(self.artifacts, artifact.artifact_id, scope)
             self._log(filing, scope, filename=artifact.filename)
             return False
+        if (filing.form_type in SIX_K_FORMS and parent.selection_policy == "earnings-acquisition-v3"
+                and parent.selection_decision == "SELECT" and parent.enumeration_completed_at is not None
+                and parent.selected_artifact_ids is not None):
+            if artifact.artifact_id not in parent.selected_artifact_ids:
+                return False
+            if progress.selection_policy is None:
+                await self._record(self.artifacts, artifact.artifact_id,
+                    Decision("SELECT", "legacy_frozen_member"), policy_version=parent.selection_policy)
+            return progress.selection_policy is None or (progress.selection_policy == parent.selection_policy
+                and progress.selection_decision == "SELECT")
         if (progress.selection_policy == POLICY_VERSION and progress.selection_decision == "SELECT"
                 and progress.selection_reason == "supporting_content_image"
                 and artifact.artifact_id in (parent.selected_artifact_ids or ())

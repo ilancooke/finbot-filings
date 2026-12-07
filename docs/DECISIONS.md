@@ -598,3 +598,29 @@ No archive download/extraction path, new resources, selection-policy migration o
 automatic checkpoint reopening is introduced. Use the normal application release
 and separately reviewed failed-work retry/acknowledgment procedure. Revisit if a
 future archival or acquisition requirement explicitly needs submission bundles.
+
+
+## ADR 027 — Acquire all 6-K content for downstream interpretation
+
+**Accepted; implementation prepared, deployment pending.** V4 supersedes the
+6-K earnings-topic routing portions of ADR 018/023 and the v3 acquisition policy.
+Admit 6-K and 6-K/A under the existing fixed cutoff, retain primary plus all
+substantive SEC exhibits and supporting images, and let the existing downstream
+LLM return qualifying EPS or no extracted EPS. Retain document identity/integrity,
+format/size failure handling and immutable publication. Submission bundles,
+XBRL/cover metadata and auxiliary resources are not independent content.
+
+An audit of 33 skipped 6-Ks found six with actual period results/EPS. Narrow labels,
+bounded release-only inspection and topic/approval vetoes caused misses. At the
+observed volume the estimated model charges for complete packages were small.
+Do not introduce more upstream financial keyword/classifier rules to repair them.
+
+Historical blocked rows require explicit reviewed backfill. Already-admitted v3
+work finishes with its old selector/frozen membership. No published snapshot is
+rewritten. Keep historical earnings-satisfaction-v3 matches; broad v4 acquisition
+is not evidence that expected earnings arrived and cannot stop earnings polling.
+
+Deploy consumer capacity first, then the producer. The new stopped-service
+backfill operator preserves original evidence and cumulative failures, conditionally
+reopens explicitly selected unenumerated parents, and leaves publication and SQS
+acknowledgment to their existing owners. See [SIX_K_BACKFILL](SIX_K_BACKFILL.md).

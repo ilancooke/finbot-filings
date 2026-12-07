@@ -1,3 +1,7 @@
+> Prepared release: complete 6-K acquisition (policy v4). Deploy earnings capacity
+> first, then merge/release filings. Backfill remains a separate explicit action;
+> see [the release and backfill procedure](SIX_K_BACKFILL.md).
+
 # Deployment and recovery runbook
 
 Pending co-registrant/Exhibit 99 release: deploy notifications provenance
@@ -853,8 +857,10 @@ Clear selected documents can proceed with unresolved attachments omitted.
 
 ### Optional submission archive handling
 
-The parser fix for optional complete-submission archives is implemented locally;
-production delivery and existing terminal-work recovery are separate steps.
+The parser fix for optional complete-submission archives was deployed through
+successful CI/release **47895284883** for commit `17b1a5e`; read-only inspection
+verified healthy Fargate task definition revision 37 and the matching image.
+Existing terminal-work recovery remains a separate operator step.
 On 2026-12-07, ERIC `0001628280-26-077617` reproduced
 `SECIncompletePackageError: document tables and directory are inconsistent`:
 the filing index linked its complete-submission ZIP but directory HTML/JSON did
@@ -876,6 +882,17 @@ by this archive-row shape. Deployment does not reopen terminal checkpoints.
 After recovery, inspect normal selection/publication state before acknowledgment;
 enumeration alone does not establish earnings eligibility. Do not reset counters,
 purge reports, force publication or reopen unrelated work.
+
+ERIC and GLDG `0001437749-26-038965` both exhausted enumeration before selection
+was recorded. The updated checkout operator classifies these states as
+`retryable / enumeration_before_selection` when their exact saved failure still
+matches. It queues only enumeration, preserving missing selection and all failure
+history so normal routing decides eligibility. A later verified normal exclusion
+can resolve the original report without an earnings event; unresolved outcomes
+remain queued for review. See FAILED_WORK.md for the exact exclusion proof.
+This checkout-tool change needs no additional service deployment. Generate a new
+preview from the saved capture before any retry, and a further preview after
+processing before acknowledgment. No production retries are part of local tests.
 
 ## Calendar alarm investigation (2026-10-16 UTC)
 

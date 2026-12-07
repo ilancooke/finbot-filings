@@ -49,7 +49,7 @@ Invalid messages are counted and retained in the capture, with no eligible actio
 
 | Classification | Meaning |
 | --- | --- |
-| `resolved` | The original source matches, its cumulative failure counter supports the report, and the upstream filing and artifact publication checkpoints prove completion after that failure. Eligible for acknowledgment. |
+| `resolved` | Matching source/failure evidence proves later publication, or an explicit current-policy exclusion resolves a filing enumeration failure. Eligible for acknowledgment. |
 | `retryable` | The exact terminal envelope still matches current durable facts; current selection and parent state permit an explicit operator retry after a deployed fix. This does not reclassify the original error as transient. |
 | `pending` | Work has resumed but completion is not proven. Leave its report queued. |
 | `review` | Missing, malformed, changed, blocked or unsupported state. No retry/acknowledgment is allowed by the tool. |
@@ -75,6 +75,16 @@ the reviewed plan; repeat `--failure-id` for a bounded selected batch.
 Retry supports filing `ENUMERATE` and artifact `ACQUIRE` failures. `PUBLISH`
 failures stay review-only because publication may already have succeeded. Normal
 runtime publication recovery remains responsible for its saved event intent.
+
+An `ENUMERATE` failure can also be retried when all four selection fields are
+absent: `selection_policy`, `selection_decision`, `selection_reason` and
+`selection_checked_at`. Preview reports `enumeration_before_selection`. Some
+forms, including 6-Ks, require successful enumeration before normal routing can
+decide eligibility. Retry restores enumeration only; it does not write `SELECT`
+or remove selection fields. Explicit `EXCLUDE`/`UNRESOLVED`, partial/null selection
+metadata and incompatible recorded policies remain review-only. Artifact retry
+and parent-readiness requirements are unchanged. Use a fresh preview after a tool
+update; a prior review-classified plan does not authorize retry.
 
 The operator rechecks the entire selected preview before the first write. Each
 retry then conditionally updates one work record using its revision and original
@@ -105,6 +115,15 @@ completion evidence. Use a fresh filename; a pre-recovery plan remains stale.
   --plan /private/tmp/finbot-failures-resolved-001.json --all-resolved \
   --audit /private/tmp/finbot-failures-ack-001.jsonl --execute --profile default
 ```
+
+An enumeration report can also become `resolved / upstream_filing_excluded`
+when normal routing records an explicit `EXCLUDE` under the current policy after
+the reported failure. The original failure stage, time, error and count must
+remain unchanged, terminal flags must be cleared, and no enumeration membership
+may have completed. The source decision and failure proof are retained in the
+acknowledgment audit. `UNRESOLVED`, earlier exclusions, changed failure history or
+other-stage reports do not qualify. Exclusion resolves acquisition scope; it does
+not imply that an earnings event or email was produced.
 
 Alternatively select individual resolved IDs with repeated `--failure-id`. The
 operator checks current work again, receives fresh queue messages, matches the
@@ -147,3 +166,10 @@ separately authorized operator actions. Read-only production-snapshot replay als
 classified the 22 repaired image reports as resolved without receiving or deleting
 any queue messages. An alarm can remain active until unrelated failures are
 resolved; neither queue expiration nor an empty queue proves all work succeeded.
+
+The pre-selection recovery extension passed 75 operator tests and the full
+1,113-test native suite (nine hosted image cases skipped), compilation and diff
+checks. Offline replay of the saved ERIC/GLDG production preview classified both
+as `retryable / enumeration_before_selection` and validated the conditional
+request shapes without API calls, writes, queue receives or model calls. Fresh
+live preview and explicit user execution are still required for recovery.

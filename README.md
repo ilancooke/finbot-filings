@@ -20,7 +20,7 @@ short dated verification record; [BACKLOG](docs/BACKLOG.md) tracks remaining
 operational observations and deferred work.
 
 
-## Co-registrant index and Exhibit 99 fixes (prepared locally)
+## Co-registrant index and Exhibit 99 handling
 
 SEC combined filings can link documents through a different registrant's CIK
 folder. Index enumeration accepts that path only when the expected issuer and
@@ -35,12 +35,10 @@ A shared package establishes membership, not which company's earnings a fact des
 
 Bare `Exhibit 99` now participates in the existing earnings routing rules when
 Item 2.02 explicitly references it and the specific attachment has release
-evidence. It is not a wildcard for `99.1` or other exhibits. This is a format
-fix within `earnings-acquisition-v3`; existing blocked/completed checkpoints are
+evidence. It is not a wildcard for `99.1` or other exhibits. This format handling is retained by v4 for earnings 8-Ks; existing blocked/completed checkpoints are
 not reopened automatically. Use a fresh reviewed failed-work plan for retries.
 
-Release notifications compatibility first, then earnings issuer-attribution
-extraction, then this producer. Combined filings are processed automatically
+Combined filings are processed automatically
 for the target company with source validation; actual ambiguity or conflicts may
 require downstream review.
 
@@ -100,6 +98,11 @@ is read-only; capture changes SQS visibility/receive counts, and retry/acknowled
 require explicit execution with private audit files. It preserves failure counters
 and leaves publication failures and unknown reports for review. No service deployment
 or new infrastructure is needed to use this checkout tool.
+
+Enumeration can be retried before any selection decision has been recorded;
+normal processing still determines earnings eligibility. Recorded exclusions or
+unresolved decisions are not reopened. A later verified normal exclusion can
+resolve an enumeration failure report without publishing a filing event.
 
 ```bash
 .venv/bin/python -m finbot_ingestion.main --help
@@ -232,7 +235,7 @@ are unchanged. Other ZIP files do not receive this exception.
 `filed_at` is SEC `acceptanceDateTime`, normalized to UTC, rather than a measured
 public-availability instant. Missing, invalid or naive acceptance timestamps fail;
 filing/report dates never substitute. Parsing returns all supported recent rows
-without a count cutoff, then admission applies `earnings-acquisition-v3`:
+without a count cutoff, then admission applies `earnings-acquisition-v4`:
 
 - `LIVE_INGESTION_START_AT` defaults to **2026-10-06T04:00:00Z**, inclusive, using
   SEC acceptance time (October 6 midnight in America/New_York). Keep this fixed
@@ -241,15 +244,14 @@ without a count cutoff, then admission applies `earnings-acquisition-v3`:
   skipped. Missing evidence may be resolved from index metadata or structural
   primary-report headings; unresolved/conflicting evidence stays visible.
 - 10-Q/10-K and their amendments retain their primary financial report.
-- 6-K/6-K/A require explicit reported quarterly, half-year or annual results,
-  or an identified periodic financial report. Index descriptions, bounded primary
-  inspection and bounded inspection of identified generic release attachments
-  determine eligibility; generic labels alone, meeting/board notices,
-  future earnings announcements and ambiguous references do not qualify.
+- 6-K/6-K/A pass to downstream extraction without earnings-topic classification.
+  Retain the primary and all substantive SEC exhibits, including presentations,
+  agreements and exhibits outside EX-99. Acquire referenced content/page images.
+  The downstream model returns qualifying EPS or an empty result.
 
 Identical accession duplicates collapse; conflicts and invalid relevant rows reject
-parsing. A missing primary name can be resolved by package enumeration. Historical
-backfill tooling and traversal beyond the recent response are deferred. Do not
+parsing. A missing primary name can be resolved by package enumeration. Traversal beyond the recent response is deferred. Explicit historical 6-K
+backfill uses the [stopped-service operator](docs/SIX_K_BACKFILL.md). Do not
 reset/widen the live cutoff to perform an incidental backfill.
 
 Package discovery reconciles the HTML document table and directory JSON, preserving
@@ -260,8 +262,9 @@ Routing also recognizes descriptive same-package links outside exhibit tables,
 generic news/press releases and quarterly supplements tied to exact Item 2.02
 exhibit references, and explicitly labelled financial statements/supplementary
 sales data. See the [exact attachment rules](docs/ARCHITECTURE.md#filing-admission-and-document-selection).
-Decks, unreferenced graphics, decorative logos, complete submission TXT bundles,
-unrelated exhibits and auxiliary files are skipped. Selected HTML is inspected
+For earnings 8-Ks, decks and unrelated exhibits are skipped. Unreferenced graphics,
+decorative logos, complete submission TXT bundles,
+and auxiliary files are skipped. Selected HTML is inspected
 for supporting page images and content graphics before package membership is
 finalized. Only same-accession JPEG/PNG/GIF references present in the directory
 qualify. Page sequences and ambiguous material graphics are preserved; explicit
@@ -281,38 +284,19 @@ producer update; existing terminal failures need separate targeted recovery.
 Primary routing/text inspection is limited to 4 MiB; larger/unsupported layouts
 stay unresolved. Acquisition still permits selected documents up to 64 MiB.
 
-For 6-Ks, short primary sections, safe same-package links, numbered exhibit
-rows and explicit attached-Item/Exhibit paragraphs bind descriptions to files.
-An unlinked number binds only when exactly one package document has that exhibit
-number. Reporting-period and financial-results language must occur in the same
-block (at most 1,500 normalized characters). Boilerplate/historical references do
-not qualify. A qualified package retains the primary, identified results releases,
-periodic financial reports/statements and financial/operating supplements; decks,
-transcripts, newspaper advertisements and unrelated files are omitted. Generic or
-conflicting attachments stay unresolved. Quoted announcement/exhibit titles split
-across at most three consecutive absolute-positioned layout lines are reconstructed
-within one container (still capped at 1,500 characters). Ordinary paragraphs and
-different exhibits/sections are never concatenated.
+New 6-Ks use `six_k_downstream_extraction` admission. Document titles, board
+approval wording, reporting periods and release labels no longer gate acquisition.
+SEC package membership and same-accession URL validation still apply. All exhibits
+are retained, including unsupported formats, so consumers report format failures
+explicitly instead of silently losing documents. Duplicate complete-submission
+TXT/ZIP bundles and XBRL/cover metadata remain excluded.
 
-If a 6-K remains unresolved, up to two uniquely numbered same-package EX-99 HTML/text
-press/news releases with generic labels can be inspected, each capped at 4 MiB.
-The opening headline must describe results or reported financial measures, and one
-of the first four nonempty blocks must independently pass the existing reported-results
-and reporting-period checks. Conflicting/deck labels cannot be overridden by content;
-later boilerplate cannot qualify a release. Only selected inspection bytes are stored,
-through the normal immutable path, without a second download during enumeration.
-Unsuccessful inspection does not authorize acquisition/publication.
-
-PDF attachments can qualify from labels;
-no PDF parsing or OCR is added. Filing qualification requires a results document
-whose combined descriptions resolve affirmatively, or results reported directly
-in the primary. A disputed attachment cannot establish results context for itself
-or supporting supplements. Opaque layouts can remain unresolved.
-6-K primary routing downloads are bounded to 4 MiB. An oversized primary can still
-qualify from explicit index descriptions and use the normal 64-MiB acquisition
-limit; routing-size rejection alone does not consume a workflow failure budget.
-Only the existing selection outcome/reason checkpoints are persisted; there is no
-new evidence store or retained routing excerpt.
+This release is prepared locally; deploy earnings capacity configuration first,
+then this Fargate release. Existing excluded/unresolved 6-Ks are not reopened by
+deployment. Already-admitted v3 work finishes under its historical selector and
+frozen membership. Backfill is a separate preview/apply operation with private
+before/after audits and preserved failure counters. Normal extraction and email
+notifications follow after ingestion restarts. See [6-K backfill](docs/SIX_K_BACKFILL.md).
 
 Completed packages are not automatically re-enumerated when routing changes;
 previously omitted attachments require a separate scoped recovery operation.
@@ -490,7 +474,9 @@ downloaded filings for loaded calendar expectations without downloading them aga
 Original earnings 6-Ks use `earnings-satisfaction-v3` with the same New York
 calendar-day bounds. Matching waits for the canonical filing's completed v3
 `SELECT` / `earnings_6_k` checkpoint and is normally established on the next poll.
-Generic/unresolved 6-Ks and amendments cannot satisfy an expectation. V1/v2
+New v4 6-K acquisition is not earnings evidence and cannot satisfy an expectation;
+normal polling continues. Historical v3 matches remain readable. Amendments cannot
+satisfy an expectation. V1/v2
 checkpoints and domestic matching remain unchanged; 6-K matches carry no fabricated
 SEC Item 2.02 evidence. Update the dashboard reader before deploying ingestion.
 Safety polling and pending recovery continue. This is a scheduling heuristic, not

@@ -28,8 +28,10 @@ from finbot_ingestion.repositories.package_checkpoint import assert_same_artifac
 from finbot_ingestion.sec.client import SecClient
 from finbot_ingestion.sec.rate_limiter import SECRateLimiter
 from finbot_ingestion.sec.urls import document_url, filing_index_url
-from finbot_ingestion.selection.policy import AcquisitionPolicy, POLICY_VERSION, POLICY_UPGRADES
+from finbot_ingestion.selection.policy import AcquisitionPolicy, POLICY_UPGRADES
 
+# Historical operation stays pinned to the policy it was reviewed against.
+POLICY_VERSION = 'earnings-acquisition-v3'
 REGION = 'us-east-1'
 CLUSTER = SERVICE = 'finbot-prod'
 # accession -> (canonical ticker, CIK, first enumeration count, filename -> type)

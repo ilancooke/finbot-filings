@@ -33,6 +33,7 @@ MAX_MESSAGES = 100
 MAX_FILE_BYTES = 64 * 1024 * 1024
 VISIBILITY_SECONDS = 120
 TERMINAL_FIELDS = ('terminal_stage', 'terminal_error', 'terminal_error_type', 'terminal_at', 'dead_lettered_at')
+SELECTION_FIELDS = ('selection_policy', 'selection_decision', 'selection_reason', 'selection_checked_at')
 
 
 def now():
@@ -265,6 +266,21 @@ def inspect_work(aws, failure):
             result['reason'] = 'parent_not_ready'
             return result
     if checkpoint.terminal_at is None:
+        if (failure['work_type'] == 'filing' and failure['stage'] == 'ENUMERATE'
+                and checkpoint.selection_decision == 'EXCLUDE'):
+            # Normal routing may resolve a pre-selection failure without ever
+            # producing artifacts or an earnings event. Preserve its evidence.
+            excluded_after_failure = (
+                checkpoint.selection_policy == POLICY_VERSION
+                and checkpoint.selection_checked_at > datetime.fromisoformat(failure['terminal_at'])
+                and checkpoint.enumeration_completed_at is None
+                and checkpoint.failure_stage == failure['stage']
+                and checkpoint.failure_at == datetime.fromisoformat(failure['terminal_at'])
+                and checkpoint.failure_error == failure['error']
+                and checkpoint.failures(failure['stage']) == failure['failed_attempts'])
+            result.update(classification='resolved' if excluded_after_failure else 'review',
+                          reason='upstream_filing_excluded' if excluded_after_failure else 'exclusion_does_not_resolve_report')
+            return result
         complete = (row.get('published_at') is not None and parent_row.get('ready_published_at') is not None
                     if parent_row is not None else row.get('ready_published_at') is not None)
         completed_at = row.get('published_at') if parent_row is not None else row.get('ready_published_at')
@@ -282,6 +298,11 @@ def inspect_work(aws, failure):
         result['reason'] = 'terminal_failure_changed'
     elif checkpoint.dead_lettered_at is None:
         result['reason'] = 'failure_report_not_checkpointed'
+    elif (failure['work_type'] == 'filing' and failure['stage'] == 'ENUMERATE'
+            and all(field not in row for field in SELECTION_FIELDS)):
+        # Enumeration supplies the evidence needed for routing some forms (6-K
+        # in particular). Resume that stage without inventing a SELECT decision.
+        result.update(classification='retryable', reason='enumeration_before_selection')
     elif row.get('selection_decision') != 'SELECT' or checkpoint.selection_policy != POLICY_VERSION:
         result['reason'] = 'selection_requires_review'
     elif failure['stage'] == 'PUBLISH':

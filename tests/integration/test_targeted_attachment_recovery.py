@@ -22,6 +22,8 @@ from tests.support.ingestion import run
 
 
 ACCOUNT = '123456789012'
+POLICY_VERSION = recovery.POLICY_VERSION
+
 TARGET = {'account': ACCOUNT, 'region': recovery.REGION,
           'task_definition': 'reviewed:19', 'image': 'reviewed-digest',
           'policy': POLICY_VERSION, 'cutoff': '2026-10-06T04:00:00Z'}

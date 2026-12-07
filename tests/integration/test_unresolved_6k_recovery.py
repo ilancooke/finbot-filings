@@ -14,6 +14,8 @@ from finbot_ingestion.repositories.dynamodb.serialization import pending_sort
 from tests.support.dynamodb import NOW, run, make_filing
 from tests.support.six_k import wire_captures
 
+POLICY_VERSION = recovery.POLICY_VERSION
+
 TARGET = {'task_definition': 'reviewed:19', 'policy': POLICY_VERSION, 'image': 'reviewed-digest'}
 
 

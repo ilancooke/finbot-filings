@@ -116,7 +116,7 @@ def test_8k_evidence_must_identify_the_filing(changes):
 
 def six_k_progress(**changes):
     from finbot_ingestion.domain import FilingCheckpoint
-    from finbot_ingestion.selection.policy import POLICY_VERSION as selection_version
+    selection_version = "earnings-acquisition-v3"
     return replace(FilingCheckpoint(accession_number=observation().filing.accession_number,
         selection_policy=selection_version, selection_decision='SELECT', selection_reason='earnings_6_k',
         selection_checked_at=NOW, enumeration_completed_at=NOW, resolved_primary_document_name='Primary.htm',
@@ -125,6 +125,7 @@ def six_k_progress(**changes):
 
 @pytest.mark.parametrize('changes', [
     {'selection_decision': 'UNRESOLVED'}, {'selection_decision': 'EXCLUDE'},
+    {'selection_policy': 'earnings-acquisition-v4'},
     {'selection_reason': 'primary_report'}, {'selection_policy': 'earnings-acquisition-v2'},
     {'accession_number': '0000320193-26-000099'},
     {'enumeration_completed_at': None, 'resolved_primary_document_name': None, 'enumerated_artifact_count': None},

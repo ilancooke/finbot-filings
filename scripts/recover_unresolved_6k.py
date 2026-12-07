@@ -5,7 +5,7 @@ Pause delivery and stop/wait for ingestion before preview or execution. Executio
 only queues parent enumeration; the reviewed deployed image acquires/publishes.
 """
 
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from datetime import datetime, timezone
 from decimal import Decimal
 import hashlib
@@ -13,7 +13,7 @@ import json
 
 from finbot_ingestion.repositories.dynamodb.serialization import integer, pending_sort, timestamp
 from finbot_ingestion.sec.urls import filing_index_url
-from finbot_ingestion.selection.policy import POLICY_VERSION
+POLICY_VERSION = 'earnings-acquisition-v3'
 from .recover_earnings_attachments import main as operator_main
 
 # Exact reviewed parent and complete selected artifact membership, not filename
@@ -81,7 +81,8 @@ async def inspect(discovery, target, at, planned=None):
         package = await discovery.execution.call(discovery.sec.get_filing_index, filing=filing)
         downloaded = {}
         admission, decisions, cover = await discovery.select_package(
-            filing, package, progress, routing_downloads=downloaded)
+            filing, package, replace(progress, selection_decision="SELECT", selection_reason="earnings_6_k"),
+            routing_downloads=downloaded)
         selected = sorted(name for name, decision in decisions.items() if decision.selected)
         if not admission.selected or selected != sorted([primary, release]):
             raise RuntimeError(f'{accession}: source does not select exactly the reviewed artifacts')

@@ -130,6 +130,27 @@ def plan(aws, failure, tmp_path):
     return ops.preview(aws, captured, tmp_path / 'plan.json')
 
 
+def before_selection(form='6-K'):
+    failure, raw, parent = records(kind='filing', stage='ENUMERATE', count=3)
+    row = decode(raw)
+    for key in ops.SELECTION_FIELDS:
+        row.pop(key)
+    row['form_type'] = failure['form_type'] = form
+    return FakeAWS(failure, encode(row), parent), failure
+
+
+def excluded_after_retry():
+    aws, failure = before_selection()
+    row = decode(aws.rows['filing', ACCESSION])
+    for key in ops.TERMINAL_FIELDS:
+        row.pop(key)
+    row.update(selection_policy=POLICY_VERSION, selection_decision='EXCLUDE',
+               selection_reason='non_results_6_k',
+               selection_checked_at=timestamp(NOW + timedelta(seconds=2)), revision=5)
+    aws.rows['filing', ACCESSION] = encode(row)
+    return aws, failure
+
+
 def audit_lines(path):
     return [json.loads(line) for line in path.read_text().splitlines()]
 
@@ -217,6 +238,68 @@ def test_retry_preserves_counts_and_error_history_and_uses_guarded_transaction(t
     assert audit_lines(audit)[1]['event'] == 'retry_attempt'
 
 
+@pytest.mark.parametrize('form', ['6-K', '6-K/A', '8-K', '10-Q'])
+def test_enumeration_can_resume_before_any_selection_without_forcing_eligibility(tmp_path, form):
+    aws, failure = before_selection(form)
+    reviewed = plan(aws, failure, tmp_path)
+    entry = reviewed['entries'][0]
+    assert (entry['classification'], entry['reason']) == ('retryable', 'enumeration_before_selection')
+    before = decode(aws.rows['filing', ACCESSION])
+    audit = aws.audit = tmp_path / 'retry-audit'
+    result = ops.apply(aws, reviewed, 'retry', audit, failure_ids=[failure['failure_id']],
+                       reason='deployed optional submission archive fix')
+    after = decode(aws.rows['filing', ACCESSION])
+    assert result['retry_queued'] == [failure['failure_id']]
+    assert after['pending_work_kind'] == 'ENUMERATE' and after['revision'] == before['revision'] + 1
+    assert not any(key in after for key in ops.SELECTION_FIELDS + ops.TERMINAL_FIELDS)
+    for key, value in before.items():
+        if key not in ops.TERMINAL_FIELDS + ('revision',):
+            assert after[key] == value
+    ops.validate_record('filing', aws.rows['filing', ACCESSION])
+    assert len(aws.transactions) == 1 and not aws.deleted
+    update = aws.transactions[0]['TransactItems'][0]['Update']
+    assert '#revision = :revision' in update['ConditionExpression']
+    assert '#terminal = :terminal' in update['ConditionExpression']
+    assert audit_lines(audit)[1]['evidence']['work'] == encode(before)
+
+
+@pytest.mark.parametrize('decision,policy', [
+    ('EXCLUDE', POLICY_VERSION), ('UNRESOLVED', POLICY_VERSION), ('SELECT', 'old-policy'),
+])
+def test_preselection_retry_does_not_reopen_recorded_selection(decision, policy):
+    aws, failure = setup(kind='filing', stage='ENUMERATE')
+    aws.rows['filing', ACCESSION].update(encode({'selection_decision': decision, 'selection_policy': policy}))
+    assert ops.classify(aws, failure)['reason'] == 'selection_requires_review'
+    assert not aws.transactions and not aws.deleted
+
+
+@pytest.mark.parametrize('field', ops.SELECTION_FIELDS)
+def test_partial_or_null_selection_is_not_treated_as_unrecorded(field):
+    aws, failure = before_selection()
+    aws.rows['filing', ACCESSION][field] = {'NULL': True}
+    assert ops.classify(aws, failure)['classification'] == 'review'
+    assert not aws.transactions
+
+
+def test_preselection_exception_does_not_apply_to_artifact_acquisition():
+    aws, failure = setup()
+    for field in ops.SELECTION_FIELDS:
+        aws.rows['artifact', IMAGE].pop(field)
+    assert ops.classify(aws, failure)['reason'] == 'selection_requires_review'
+
+
+def test_selection_recorded_after_preview_invalidates_preselection_retry(tmp_path):
+    aws, failure = before_selection()
+    reviewed = plan(aws, failure, tmp_path)
+    aws.rows['filing', ACCESSION].update(encode(dict(selection_policy=POLICY_VERSION,
+        selection_decision='EXCLUDE', selection_reason='non_results_6_k',
+        selection_checked_at=timestamp(NOW + timedelta(seconds=1)), revision=4)))
+    with pytest.raises(ValueError, match='changed since preview'):
+        ops.apply(aws, reviewed, 'retry', tmp_path / 'audit', failure_ids=[failure['failure_id']],
+                  reason='deployed optional submission archive fix')
+    assert not aws.transactions and not aws.deleted
+
+
 def test_changed_work_after_preview_prevents_retry(tmp_path):
     aws, failure = setup()
     reviewed = plan(aws, failure, tmp_path)
@@ -291,6 +374,63 @@ def test_acknowledgment_deletes_only_selected_resolved_reports_and_handles_dupli
     assert set(aws.released) == {'handle-unselected', 'bad-handle'}
     assert not aws.transactions
     assert sum(x['event'] == 'acknowledged' for x in audit_lines(audit)) == 2
+
+
+def test_normal_exclusion_after_recovery_resolves_only_the_old_enumeration_report(tmp_path):
+    aws, failure = excluded_after_retry()
+    before = deepcopy(aws.rows)
+    reviewed = plan(aws, failure, tmp_path)
+    entry = reviewed['entries'][0]
+    assert (entry['classification'], entry['reason']) == ('resolved', 'upstream_filing_excluded')
+    aws.batches = [[message(failure)]]
+    audit = aws.audit = tmp_path / 'ack-audit'
+    result = ops.apply(aws, reviewed, 'acknowledge', audit, all_resolved=True)
+    assert result['deleted_messages'] == 1 and aws.rows == before
+    assert not aws.transactions
+    assert audit_lines(audit)[1]['evidence']['work'] == before['filing', ACCESSION]
+
+
+@pytest.mark.parametrize('change', [
+    'unresolved', 'old_policy', 'earlier_exclusion', 'same_time_exclusion',
+    'changed_error', 'changed_failure_time', 'more_failures', 'fewer_failures',
+])
+def test_exclusion_without_matching_recovery_proof_cannot_acknowledge(tmp_path, change):
+    aws, failure = excluded_after_retry()
+    row = decode(aws.rows['filing', ACCESSION])
+    if change == 'unresolved':
+        row['selection_decision'] = 'UNRESOLVED'
+    elif change == 'old_policy':
+        row['selection_policy'] = 'old-policy'
+    elif change == 'earlier_exclusion':
+        row['selection_checked_at'] = timestamp(NOW - timedelta(seconds=1))
+    elif change == 'same_time_exclusion':
+        row['selection_checked_at'] = timestamp(NOW)
+    elif change == 'changed_error':
+        row['failure_error'] = 'another failure'
+    elif change == 'changed_failure_time':
+        row['failure_at'] = timestamp(NOW + timedelta(seconds=1))
+    elif change == 'more_failures':
+        row['enumeration_failures'] += 1
+    else:
+        row['enumeration_failures'] -= 1
+    aws.rows['filing', ACCESSION] = encode(row)
+    reviewed = plan(aws, failure, tmp_path)
+    assert reviewed['entries'][0]['classification'] != 'resolved'
+    with pytest.raises(ValueError):
+        ops.apply(aws, reviewed, 'acknowledge', tmp_path / 'audit', failure_ids=[failure['failure_id']])
+    assert not aws.deleted and aws.receives == 0
+
+
+def test_exclusion_is_rechecked_after_receiving_before_any_acknowledgment(tmp_path):
+    aws, failure = excluded_after_retry()
+    reviewed = plan(aws, failure, tmp_path)
+    def raced(count=10):
+        aws.rows['filing', ACCESSION].update(encode({'selection_decision': 'UNRESOLVED', 'revision': 6}))
+        return [message(failure)]
+    aws.receive = raced
+    with pytest.raises(ValueError, match='changed since preview'):
+        ops.apply(aws, reviewed, 'acknowledge', tmp_path / 'audit', all_resolved=True)
+    assert not aws.deleted and aws.released == ['handle-one']
 
 
 def test_acknowledgment_unseen_reports_are_reported_without_claiming_queue_empty(tmp_path):
@@ -395,10 +535,11 @@ def test_real_sdk_preview_uses_verified_target_and_strong_reads_only(tmp_path):
         ddb.assert_no_pending_responses()
 
 
-def test_retry_request_passes_sdk_wire_validation(tmp_path):
+@pytest.mark.parametrize('preselection', [False, True])
+def test_retry_request_passes_sdk_wire_validation(tmp_path, preselection):
     from botocore.session import get_session
     from botocore.validate import validate_parameters
-    aws, failure = setup()
+    aws, failure = before_selection() if preselection else setup()
     entry = plan(aws, failure, tmp_path)['entries'][0]
     request = ops.retry_request(TARGET, entry)
     shape = get_session().get_service_model('dynamodb').operation_model('TransactWriteItems').input_shape

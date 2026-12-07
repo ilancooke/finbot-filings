@@ -7,7 +7,7 @@ import pytest
 from finbot_ingestion.sec.filing_index import FilingIndex, PackageDocument
 from finbot_ingestion.sec.urls import document_url
 from finbot_ingestion.selection.policy import MAX_ROUTING_PARSE_BYTES
-from finbot_ingestion.selection.six_k import results_document, select_six_k, inspection_candidates
+from finbot_ingestion.selection.legacy_six_k import results_document, select_six_k, inspection_candidates
 from tests.support.dynamodb import make_filing
 
 FIXTURES = Path(__file__).parents[1] / "fixtures/sec_6k"

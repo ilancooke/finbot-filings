@@ -17,10 +17,9 @@ MATCH_REASONS = {"10-Q": "original_10_q", "10-K": "original_10_k", "8-K": "origi
 def qualified_six_k(filing, checkpoint):
     """Only completed affirmative routing can qualify a 6-K for scheduling."""
     from finbot_ingestion.domain.checkpoints import FilingCheckpoint
-    from finbot_ingestion.selection.policy import POLICY_VERSION as selection_version
     return bool(filing.form_type == "6-K" and isinstance(checkpoint, FilingCheckpoint)
                 and checkpoint.accession_number == filing.accession_number
-                and checkpoint.selection_policy == selection_version
+                and checkpoint.selection_policy == "earnings-acquisition-v3"
                 and checkpoint.selection_decision == "SELECT"
                 and checkpoint.selection_reason == "earnings_6_k"
                 and checkpoint.enumeration_completed_at is not None
