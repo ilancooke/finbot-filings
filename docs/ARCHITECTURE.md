@@ -409,6 +409,17 @@ credential/permission/resource/configuration errors propagate rather than
 terminalizing every company. Cancellation is never a workflow failure. Normal
 workers never redrive terminal work; durable facts remain after queue retention.
 
+The checkout-only failed-work operator (`scripts/failed_work.py`) provides explicit
+capture, read-only saved-capture preview, conditional operator retry and verified
+resolution acknowledgment. It is not an always-on queue consumer. It validates
+stable failure IDs against canonical source/checkpoint facts, preserves original
+reports and before-state in private fsynced audits, and guards checkpoint revisions
+and parent state. Enumeration/acquisition retries retain cumulative counters and
+latest failure observations; publication failures require separate review. Resolved
+reports are deleted only through fresh SQS receipt handles after completion checks.
+Unrelated reports remain queued. See [FAILED_WORK](FAILED_WORK.md) for bounded
+passes, partial-operation handling, access, retention and operator execution.
+
 ## Storage, acquisition and repair
 
 The ordered path is **all selected S3 objects → stored checkpoints → strong

@@ -9,8 +9,8 @@ interpretation, earnings extraction, features and consumer queues belong downstr
 The migration from the POC and the subsequent earnings-focused filtering work
 are complete. Only `finbot_ingestion` is installed. Infrastructure and application
 delivery are in place. The [production universe](docs/PRODUCTION_UNIVERSE.md)
-contains 92 reviewed companies: the original 50, 22 additions from October 15, 2026,
-and 20 additions from October 26, 2026.
+contains 248 reviewed companies: the original 50, 22 additions from October 15, 2026,
+20 additions from October 26, 2026, and 156 additions from December 4, 2026.
 Approximately 500 remains the capacity target.
 
 See [architecture and contracts](docs/ARCHITECTURE.md),
@@ -18,6 +18,7 @@ See [architecture and contracts](docs/ARCHITECTURE.md),
 [deployment and recovery runbook](docs/DEPLOYMENT.md). The runbook preserves a
 short dated verification record; [BACKLOG](docs/BACKLOG.md) tracks remaining
 operational observations and deferred work.
+
 
 ## Co-registrant index and Exhibit 99 fixes (prepared locally)
 
@@ -92,6 +93,14 @@ Tests can run individually, for example:
 
 ## Supported commands
 
+The on-demand [failed-work operator](docs/FAILED_WORK.md) captures queue reports,
+previews current DynamoDB state, conditionally retries selected enumeration/
+acquisition failures, and acknowledges only verified upstream resolutions. Preview
+is read-only; capture changes SQS visibility/receive counts, and retry/acknowledgment
+require explicit execution with private audit files. It preserves failure counters
+and leaves publication failures and unknown reports for review. No service deployment
+or new infrastructure is needed to use this checkout tool.
+
 ```bash
 .venv/bin/python -m finbot_ingestion.main --help
 .venv/bin/python -m finbot_ingestion.main
@@ -107,7 +116,7 @@ Tests can run individually, for example:
 ```
 
 The calendar check reads the reviewed seed file as company input; it never applies
-the write requests. The consolidated file covers all 92 reviewed companies.
+the write requests. The consolidated file covers all 248 reviewed companies.
 It uses the production Yahoo adapter,
 normal bounded request settings and a new private temporary cache, then closes
 the provider and worker.
@@ -123,7 +132,7 @@ exception messages are excluded. See [DEPLOYMENT](docs/DEPLOYMENT.md) for review
 
 The deployment check refuses credentials outside the ECS task role. Its original
 reviewed scope is 50 enabled company records; update the diagnostic scope before
-using it against the expanded 92-company universe. It checks company records,
+using it against the expanded 248-company universe. It checks company records,
 private writable `/tmp`, atomic heartbeat files,
 bounded memory allocation, DynamoDB conditional test checkpoints and immutable
 SSE-S3 test bytes. Its process budget is 180 seconds. It emits a sanitized report
@@ -206,7 +215,7 @@ rebuild and validate the production image; no workstation image build is require
 
 ## Acquisition and durable contracts
 
-Current coverage is the [92-company production universe](docs/PRODUCTION_UNIVERSE.md),
+Current coverage is the [248-company production universe](docs/PRODUCTION_UNIVERSE.md),
 with approximately 500 companies retained as the v0 capacity target.
 Runtime company records require verified ticker/CIK/name/enabled fields.
 Ticker is convenience metadata; CIK normalizes to ten digits. Relevant forms are

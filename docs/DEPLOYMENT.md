@@ -439,7 +439,7 @@ production test shim is used.
 ## Company universe
 
 [PRODUCTION_UNIVERSE](PRODUCTION_UNIVERSE.md) records the reviewed scope.
-`infra/seed/companies.prod.json` is the consolidated input for all 92 reviewed
+`infra/seed/companies.prod.json` is the consolidated input for all 248 reviewed
 companies. Append newly reviewed company records to this file, then run:
 
 ```bash
@@ -477,8 +477,9 @@ the loader. No service restart or image rebuild is required for this local tool.
 
 The underlying file retains its create-only DynamoDB transaction format, but do
 not submit the full file directly to `transact-write-items` for routine additions;
-that API still rejects the whole transaction if any row already exists. The loader
-ignores its top-level token and processes records individually. Do not delete rows
+the consolidated input exceeds that API's 100-action limit, and an existing row
+also rejects a transaction. The loader ignores its top-level token and processes
+records individually. Do not delete rows
 or remove the conditional protection to make a load succeed.
 
 For an independent enabled-universe count (GSI propagation may lag):
@@ -490,8 +491,9 @@ aws dynamodb query --table-name finbot-prod-companies --index-name EnabledCompan
   --profile default --region us-east-1 --output json --no-cli-pager
 ```
 
-The historical initial scope was 50, expanding to 72 on October 15; the October 26
-reviewed seed and verified enabled index contain 92 companies. Do not request strong GSI consistency; allow propagation and
+The historical initial scope was 50, expanding to 72 on October 15 and 92 on
+October 26. The December 4 reviewed seed and verified enabled index contain
+248 companies. Do not request strong GSI consistency; allow propagation and
 investigate persistent mismatches rather than reseeding. Runtime configuration is
 DynamoDB, not the local seed/document.
 
@@ -535,6 +537,26 @@ No service restart or application release was performed. Additions enter the nor
 five-minute reload and use safety polling until calendar expectations are available.
 Runtime pickup and fresh calendar coverage for the expanded scope were not checked.
 The fixed live acceptance cutoff remains unchanged.
+
+### December 4 universe expansion
+
+The user supplied 216 entries representing 210 distinct symbols. After removing
+six repeated entries and the 53 companies already enabled, the additive loader
+inserted 156 SEC-verified companies and preserved all 92 previous rows without
+differences. `BRK.B` uses the verified `BRK-B` symbol. The user chose to skip `WBD`,
+which was delisted after its acquisition and is absent from the current mapping.
+See [the reviewed identities](PRODUCTION_UNIVERSE.md#december-4-2026-additions).
+
+Independent strong base-table verification at `2026-12-05T00:41:45.939Z`
+(December 4 locally) matched all 248 enabled records exactly to the seed, with no
+missing, extra or mismatched companies; the enabled-company index returned all
+248 CIKs. Evidence is retained outside Git at
+`/private/tmp/finbot-universe-20261204-production-verification.json`.
+
+No service restart or release was performed. Additions enter the normal five-minute
+reload and use safety polling until calendar expectations are available. Runtime
+pickup and fresh expanded calendar coverage were not separately verified. The
+fixed live acceptance cutoff remains unchanged.
 
 ## GitHub application delivery and activation
 
@@ -806,6 +828,14 @@ backup and removal verification are saved outside Git in
 Correlate `ingestion.work_failed` envelopes, durable terminal/dead-letter facts and
 contextual logs. Queue retention is 14 days; checkpoints persist. Normal workers
 never redrive. Do not consume/delete evidence or raw bytes as incidental repair.
+
+Use the [failed-work operator](FAILED_WORK.md) for an explicit capture, read-only
+preview, selected retry or acknowledgment of verified resolutions. Capture changes
+receive counts/visibility; apply actions require a reviewed plan and new private
+audit. The tool verifies the caller/target, rejects changed checkpoints and never
+purges the queue. Recovered upstream image reports can be acknowledged independently
+of a separate downstream extraction review. Follow that runbook before any live
+queue consumption or terminal checkpoint change.
 
 ```bash
 aws logs filter-log-events --log-group-name /finbot/finbot-prod \

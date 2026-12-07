@@ -113,6 +113,25 @@ STOPPED handoffs, stopped environments unless activation is requested, compatibl
 rollback/recovery and release evidence. Use DEPLOYMENT.md's current procedure as
 the starting contract.
 
+## ARCH-002 — Evaluate queue-based ingestion and native DLQ redrive
+
+Future evaluation, not an approved runtime migration. The current custom SQS
+failure inbox contains reports created by the DynamoDB-driven worker; native SQS
+redrive does not reopen those checkpoints. The on-demand operator in
+[FAILED_WORK](FAILED_WORK.md) now handles preview, selected recovery and resolved
+report acknowledgment without a new service.
+
+Revisit an SQS work queue with a native DLQ before wider public use, when repeated
+recoveries become operationally expensive, or alongside a deliberate worker-scale
+change. Compare the existing pending-index recovery design with queue-triggered
+jobs, retry/backoff, checkpoint fencing and concurrency/cost controls. Native redrive
+still requires safe checkpoint reopening, idempotent acquisition/publication,
+stable event identities and protection against repeated paid downstream work.
+Keep durable failure/resolution history and alarms for unresolved work; automatic
+archival/acknowledgment must not hide failures behind an empty inbox. Require a
+superseding architecture decision, migration/rollback plan and duplicate/crash/
+partial-failure tests before implementation.
+
 ## Completed work
 
 DATA-002 earnings-focused selection and the bundle-exclusion portion of DATA-001

@@ -1,5 +1,5 @@
 {
-  "ClientRequestToken": "finbot-prod-companies-20261026-v3",
+  "ClientRequestToken": "finbot-prod-companies-20261204-v4",
   "ReturnConsumedCapacity": "TOTAL",
   "TransactItems": [
     {
@@ -2383,6 +2383,4062 @@
           },
           "name": {
             "S": "Rivian Automotive, Inc. / DE"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "TOL"
+          },
+          "cik": {
+            "S": "0000794170"
+          },
+          "name": {
+            "S": "Toll Brothers, Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "SNPS"
+          },
+          "cik": {
+            "S": "0000883241"
+          },
+          "name": {
+            "S": "SYNOPSYS INC"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "AZO"
+          },
+          "cik": {
+            "S": "0000866787"
+          },
+          "name": {
+            "S": "AUTOZONE INC"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "GME"
+          },
+          "cik": {
+            "S": "0001326380"
+          },
+          "name": {
+            "S": "GameStop Corp."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "LULU"
+          },
+          "cik": {
+            "S": "0001397187"
+          },
+          "name": {
+            "S": "lululemon athletica inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "AVGO"
+          },
+          "cik": {
+            "S": "0001730168"
+          },
+          "name": {
+            "S": "Broadcom Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "ADBE"
+          },
+          "cik": {
+            "S": "0000796343"
+          },
+          "name": {
+            "S": "ADOBE INC."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "CHWY"
+          },
+          "cik": {
+            "S": "0001766502"
+          },
+          "name": {
+            "S": "Chewy, Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "CPB"
+          },
+          "cik": {
+            "S": "0000016732"
+          },
+          "name": {
+            "S": "CAMPBELL'S Co"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "COST"
+          },
+          "cik": {
+            "S": "0000909832"
+          },
+          "name": {
+            "S": "COSTCO WHOLESALE CORP /NEW"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "ORCL"
+          },
+          "cik": {
+            "S": "0001341439"
+          },
+          "name": {
+            "S": "ORACLE CORP"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "MU"
+          },
+          "cik": {
+            "S": "0000723125"
+          },
+          "name": {
+            "S": "MICRON TECHNOLOGY INC"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "ACN"
+          },
+          "cik": {
+            "S": "0001467373"
+          },
+          "name": {
+            "S": "Accenture plc"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "NKE"
+          },
+          "cik": {
+            "S": "0000320187"
+          },
+          "name": {
+            "S": "NIKE, Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "GIS"
+          },
+          "cik": {
+            "S": "0000040704"
+          },
+          "name": {
+            "S": "GENERAL MILLS INC"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "KMX"
+          },
+          "cik": {
+            "S": "0001170010"
+          },
+          "name": {
+            "S": "CARMAX INC"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "GOOG"
+          },
+          "cik": {
+            "S": "0001652044"
+          },
+          "name": {
+            "S": "Alphabet Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "SPCX"
+          },
+          "cik": {
+            "S": "0001181412"
+          },
+          "name": {
+            "S": "SPACE EXPLORATION TECHNOLOGIES CORP"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "ANT"
+          },
+          "cik": {
+            "S": "0002130357"
+          },
+          "name": {
+            "S": "Anthropic, PBC"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "LLY"
+          },
+          "cik": {
+            "S": "0000059478"
+          },
+          "name": {
+            "S": "ELI LILLY & Co"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "BRK-B"
+          },
+          "cik": {
+            "S": "0001067983"
+          },
+          "name": {
+            "S": "BERKSHIRE HATHAWAY INC"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "WMT"
+          },
+          "cik": {
+            "S": "0000104169"
+          },
+          "name": {
+            "S": "Walmart Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "AMD"
+          },
+          "cik": {
+            "S": "0000002488"
+          },
+          "name": {
+            "S": "ADVANCED MICRO DEVICES INC"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "XOM"
+          },
+          "cik": {
+            "S": "0002115436"
+          },
+          "name": {
+            "S": "ExxonMobil Holdings Corp"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "MA"
+          },
+          "cik": {
+            "S": "0001141391"
+          },
+          "name": {
+            "S": "Mastercard Inc"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "ABBV"
+          },
+          "cik": {
+            "S": "0001551152"
+          },
+          "name": {
+            "S": "AbbVie Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "CSCO"
+          },
+          "cik": {
+            "S": "0000858877"
+          },
+          "name": {
+            "S": "CISCO SYSTEMS, INC."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "PLTR"
+          },
+          "cik": {
+            "S": "0001321655"
+          },
+          "name": {
+            "S": "Palantir Technologies Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "CVX"
+          },
+          "cik": {
+            "S": "0000093410"
+          },
+          "name": {
+            "S": "CHEVRON CORP"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "PANW"
+          },
+          "cik": {
+            "S": "0001327567"
+          },
+          "name": {
+            "S": "Palo Alto Networks Inc"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "MRK"
+          },
+          "cik": {
+            "S": "0000310158"
+          },
+          "name": {
+            "S": "Merck & Co., Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "HD"
+          },
+          "cik": {
+            "S": "0000354950"
+          },
+          "name": {
+            "S": "HOME DEPOT, INC."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "GE"
+          },
+          "cik": {
+            "S": "0000040545"
+          },
+          "name": {
+            "S": "GENERAL ELECTRIC CO"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "CRWD"
+          },
+          "cik": {
+            "S": "0001535527"
+          },
+          "name": {
+            "S": "CrowdStrike Holdings, Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "CAT"
+          },
+          "cik": {
+            "S": "0000018230"
+          },
+          "name": {
+            "S": "CATERPILLAR INC"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "AMGN"
+          },
+          "cik": {
+            "S": "0000318154"
+          },
+          "name": {
+            "S": "AMGEN INC"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "TMO"
+          },
+          "cik": {
+            "S": "0000097745"
+          },
+          "name": {
+            "S": "THERMO FISHER SCIENTIFIC INC."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "TXN"
+          },
+          "cik": {
+            "S": "0000097476"
+          },
+          "name": {
+            "S": "TEXAS INSTRUMENTS INC"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "AMAT"
+          },
+          "cik": {
+            "S": "0000006951"
+          },
+          "name": {
+            "S": "APPLIED MATERIALS INC /DE"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "ANET"
+          },
+          "cik": {
+            "S": "0001596532"
+          },
+          "name": {
+            "S": "Arista Networks, Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "DELL"
+          },
+          "cik": {
+            "S": "0001571996"
+          },
+          "name": {
+            "S": "Dell Technologies Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "DIS"
+          },
+          "cik": {
+            "S": "0001744489"
+          },
+          "name": {
+            "S": "Walt Disney Co"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "GILD"
+          },
+          "cik": {
+            "S": "0000882095"
+          },
+          "name": {
+            "S": "GILEAD SCIENCES, INC."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "GEV"
+          },
+          "cik": {
+            "S": "0001996810"
+          },
+          "name": {
+            "S": "GE Vernova Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "MCD"
+          },
+          "cik": {
+            "S": "0000063908"
+          },
+          "name": {
+            "S": "MCDONALDS CORP"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "VZ"
+          },
+          "cik": {
+            "S": "0000732712"
+          },
+          "name": {
+            "S": "VERIZON COMMUNICATIONS INC"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "APH"
+          },
+          "cik": {
+            "S": "0000820313"
+          },
+          "name": {
+            "S": "AMPHENOL CORP /DE/"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "KLAC"
+          },
+          "cik": {
+            "S": "0000319201"
+          },
+          "name": {
+            "S": "KLA CORP"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "PEP"
+          },
+          "cik": {
+            "S": "0000077476"
+          },
+          "name": {
+            "S": "PEPSICO INC"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "WELL"
+          },
+          "cik": {
+            "S": "0000766704"
+          },
+          "name": {
+            "S": "WELLTOWER INC."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "NEE"
+          },
+          "cik": {
+            "S": "0000753308"
+          },
+          "name": {
+            "S": "NEXTERA ENERGY INC"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "DE"
+          },
+          "cik": {
+            "S": "0000315189"
+          },
+          "name": {
+            "S": "DEERE & CO"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "QCOM"
+          },
+          "cik": {
+            "S": "0000804328"
+          },
+          "name": {
+            "S": "QUALCOMM INC/DE"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "ADI"
+          },
+          "cik": {
+            "S": "0000006281"
+          },
+          "name": {
+            "S": "ANALOG DEVICES INC"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "PFE"
+          },
+          "cik": {
+            "S": "0000078003"
+          },
+          "name": {
+            "S": "PFIZER INC"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "DHR"
+          },
+          "cik": {
+            "S": "0000313616"
+          },
+          "name": {
+            "S": "DANAHER CORP /DE/"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "COP"
+          },
+          "cik": {
+            "S": "0001163165"
+          },
+          "name": {
+            "S": "CONOCOPHILLIPS"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "TJX"
+          },
+          "cik": {
+            "S": "0000109198"
+          },
+          "name": {
+            "S": "TJX COMPANIES INC /DE/"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "BX"
+          },
+          "cik": {
+            "S": "0001393818"
+          },
+          "name": {
+            "S": "Blackstone Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "ISRG"
+          },
+          "cik": {
+            "S": "0001035267"
+          },
+          "name": {
+            "S": "INTUITIVE SURGICAL INC"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "LMT"
+          },
+          "cik": {
+            "S": "0000936468"
+          },
+          "name": {
+            "S": "LOCKHEED MARTIN CORP"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "CRM"
+          },
+          "cik": {
+            "S": "0001108524"
+          },
+          "name": {
+            "S": "Salesforce, Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "VRTX"
+          },
+          "cik": {
+            "S": "0000875320"
+          },
+          "name": {
+            "S": "VERTEX PHARMACEUTICALS INC / MA"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "NET"
+          },
+          "cik": {
+            "S": "0001477333"
+          },
+          "name": {
+            "S": "Cloudflare, Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "MRVL"
+          },
+          "cik": {
+            "S": "0001835632"
+          },
+          "name": {
+            "S": "Marvell Technology, Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "SPGI"
+          },
+          "cik": {
+            "S": "0000064040"
+          },
+          "name": {
+            "S": "S&P Global Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "LOW"
+          },
+          "cik": {
+            "S": "0000060667"
+          },
+          "name": {
+            "S": "LOWES COMPANIES INC"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "BMY"
+          },
+          "cik": {
+            "S": "0000014272"
+          },
+          "name": {
+            "S": "BRISTOL MYERS SQUIBB CO"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "UBER"
+          },
+          "cik": {
+            "S": "0001543151"
+          },
+          "name": {
+            "S": "Uber Technologies, Inc"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "FTNT"
+          },
+          "cik": {
+            "S": "0001262039"
+          },
+          "name": {
+            "S": "Fortinet, Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "SCCO"
+          },
+          "cik": {
+            "S": "0001001838"
+          },
+          "name": {
+            "S": "SOUTHERN COPPER CORP/"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "APP"
+          },
+          "cik": {
+            "S": "0001751008"
+          },
+          "name": {
+            "S": "AppLovin Corp"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "MCK"
+          },
+          "cik": {
+            "S": "0000927653"
+          },
+          "name": {
+            "S": "MCKESSON CORP"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "SYK"
+          },
+          "cik": {
+            "S": "0000310764"
+          },
+          "name": {
+            "S": "STRYKER CORP"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "PH"
+          },
+          "cik": {
+            "S": "0000076334"
+          },
+          "name": {
+            "S": "Parker-Hannifin Corp"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "NEM"
+          },
+          "cik": {
+            "S": "0001164727"
+          },
+          "name": {
+            "S": "NEWMONT Corp /DE/"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "CME"
+          },
+          "cik": {
+            "S": "0001156375"
+          },
+          "name": {
+            "S": "CME GROUP INC."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "SNDK"
+          },
+          "cik": {
+            "S": "0002023554"
+          },
+          "name": {
+            "S": "Sandisk Corp"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "BKNG"
+          },
+          "cik": {
+            "S": "0001075531"
+          },
+          "name": {
+            "S": "Booking Holdings Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "SO"
+          },
+          "cik": {
+            "S": "0000092122"
+          },
+          "name": {
+            "S": "SOUTHERN CO"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "CVS"
+          },
+          "cik": {
+            "S": "0000064803"
+          },
+          "name": {
+            "S": "CVS HEALTH Corp"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "MAR"
+          },
+          "cik": {
+            "S": "0001048286"
+          },
+          "name": {
+            "S": "MARRIOTT INTERNATIONAL INC /MD/"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "ABNB"
+          },
+          "cik": {
+            "S": "0001559720"
+          },
+          "name": {
+            "S": "Airbnb, Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "REGN"
+          },
+          "cik": {
+            "S": "0000872589"
+          },
+          "name": {
+            "S": "REGENERON PHARMACEUTICALS, INC."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "SNOW"
+          },
+          "cik": {
+            "S": "0001640147"
+          },
+          "name": {
+            "S": "Snowflake Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "MRNA"
+          },
+          "cik": {
+            "S": "0001682852"
+          },
+          "name": {
+            "S": "Moderna, Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "DUK"
+          },
+          "cik": {
+            "S": "0001326160"
+          },
+          "name": {
+            "S": "Duke Energy CORP"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "GD"
+          },
+          "cik": {
+            "S": "0000040533"
+          },
+          "name": {
+            "S": "GENERAL DYNAMICS CORP"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "MPC"
+          },
+          "cik": {
+            "S": "0001510295"
+          },
+          "name": {
+            "S": "Marathon Petroleum Corp"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "ICE"
+          },
+          "cik": {
+            "S": "0001571949"
+          },
+          "name": {
+            "S": "Intercontinental Exchange, Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "EQIX"
+          },
+          "cik": {
+            "S": "0001101239"
+          },
+          "name": {
+            "S": "EQUINIX INC"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "HCA"
+          },
+          "cik": {
+            "S": "0000860730"
+          },
+          "name": {
+            "S": "HCA Healthcare, Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "VLO"
+          },
+          "cik": {
+            "S": "0001035002"
+          },
+          "name": {
+            "S": "VALERO ENERGY CORP/TX"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "PWR"
+          },
+          "cik": {
+            "S": "0001050915"
+          },
+          "name": {
+            "S": "QUANTA SERVICES, INC."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "WM"
+          },
+          "cik": {
+            "S": "0000823768"
+          },
+          "name": {
+            "S": "WASTE MANAGEMENT INC"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "CSX"
+          },
+          "cik": {
+            "S": "0000277948"
+          },
+          "name": {
+            "S": "CSX CORP"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "PSX"
+          },
+          "cik": {
+            "S": "0001534701"
+          },
+          "name": {
+            "S": "Phillips 66"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "WAT"
+          },
+          "cik": {
+            "S": "0001000697"
+          },
+          "name": {
+            "S": "WATERS CORP /DE/"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "MSI"
+          },
+          "cik": {
+            "S": "0000068505"
+          },
+          "name": {
+            "S": "Motorola Solutions, Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "EMR"
+          },
+          "cik": {
+            "S": "0000032604"
+          },
+          "name": {
+            "S": "EMERSON ELECTRIC CO"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "NOW"
+          },
+          "cik": {
+            "S": "0001373715"
+          },
+          "name": {
+            "S": "ServiceNow, Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "HWM"
+          },
+          "cik": {
+            "S": "0000004281"
+          },
+          "name": {
+            "S": "Howmet Aerospace Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "WMB"
+          },
+          "cik": {
+            "S": "0000107263"
+          },
+          "name": {
+            "S": "WILLIAMS COMPANIES, INC."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "CMCSA"
+          },
+          "cik": {
+            "S": "0001166691"
+          },
+          "name": {
+            "S": "COMCAST CORP"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "RCL"
+          },
+          "cik": {
+            "S": "0000884887"
+          },
+          "name": {
+            "S": "ROYAL CARIBBEAN CRUISES LTD"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "CTAS"
+          },
+          "cik": {
+            "S": "0000723254"
+          },
+          "name": {
+            "S": "CINTAS CORP"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "MNST"
+          },
+          "cik": {
+            "S": "0000865752"
+          },
+          "name": {
+            "S": "Monster Beverage Corp"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "KKR"
+          },
+          "cik": {
+            "S": "0001404912"
+          },
+          "name": {
+            "S": "KKR & Co. Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "SHW"
+          },
+          "cik": {
+            "S": "0000089800"
+          },
+          "name": {
+            "S": "SHERWIN WILLIAMS CO"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "ECL"
+          },
+          "cik": {
+            "S": "0000031462"
+          },
+          "name": {
+            "S": "ECOLAB INC."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "SPG"
+          },
+          "cik": {
+            "S": "0001063761"
+          },
+          "name": {
+            "S": "SIMON PROPERTY GROUP INC."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "CEG"
+          },
+          "cik": {
+            "S": "0001868275"
+          },
+          "name": {
+            "S": "Constellation Energy Corp"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "AMT"
+          },
+          "cik": {
+            "S": "0001053507"
+          },
+          "name": {
+            "S": "AMERICAN TOWER CORP /MA/"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "MCO"
+          },
+          "cik": {
+            "S": "0001059556"
+          },
+          "name": {
+            "S": "MOODYS CORP /DE/"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "MDLZ"
+          },
+          "cik": {
+            "S": "0001103982"
+          },
+          "name": {
+            "S": "Mondelez International, Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "ELV"
+          },
+          "cik": {
+            "S": "0001156039"
+          },
+          "name": {
+            "S": "Elevance Health, Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "ITW"
+          },
+          "cik": {
+            "S": "0000049826"
+          },
+          "name": {
+            "S": "ILLINOIS TOOL WORKS INC"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "HLT"
+          },
+          "cik": {
+            "S": "0001585689"
+          },
+          "name": {
+            "S": "Hilton Worldwide Holdings Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "CDNS"
+          },
+          "cik": {
+            "S": "0000813672"
+          },
+          "name": {
+            "S": "CADENCE DESIGN SYSTEMS INC"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "TGT"
+          },
+          "cik": {
+            "S": "0000027419"
+          },
+          "name": {
+            "S": "TARGET CORP"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "EPD"
+          },
+          "cik": {
+            "S": "0001061219"
+          },
+          "name": {
+            "S": "ENTERPRISE PRODUCTS PARTNERS L.P."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "CVNA"
+          },
+          "cik": {
+            "S": "0001690820"
+          },
+          "name": {
+            "S": "CARVANA CO."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "CL"
+          },
+          "cik": {
+            "S": "0000021665"
+          },
+          "name": {
+            "S": "COLGATE PALMOLIVE CO"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "EOG"
+          },
+          "cik": {
+            "S": "0000821189"
+          },
+          "name": {
+            "S": "EOG RESOURCES INC"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "RSG"
+          },
+          "cik": {
+            "S": "0001060391"
+          },
+          "name": {
+            "S": "REPUBLIC SERVICES, INC."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "NSC"
+          },
+          "cik": {
+            "S": "0000702165"
+          },
+          "name": {
+            "S": "NORFOLK SOUTHERN CORP"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "INTU"
+          },
+          "cik": {
+            "S": "0000896878"
+          },
+          "name": {
+            "S": "INTUIT INC."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "DASH"
+          },
+          "cik": {
+            "S": "0001792789"
+          },
+          "name": {
+            "S": "DoorDash, Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "AJG"
+          },
+          "cik": {
+            "S": "0000354190"
+          },
+          "name": {
+            "S": "Arthur J. Gallagher & Co."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "ORLY"
+          },
+          "cik": {
+            "S": "0000898173"
+          },
+          "name": {
+            "S": "O REILLY AUTOMOTIVE INC"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "VRT"
+          },
+          "cik": {
+            "S": "0001674101"
+          },
+          "name": {
+            "S": "Vertiv Holdings Co"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "KMI"
+          },
+          "cik": {
+            "S": "0001506307"
+          },
+          "name": {
+            "S": "KINDER MORGAN, INC."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "APO"
+          },
+          "cik": {
+            "S": "0001858681"
+          },
+          "name": {
+            "S": "Apollo Global Management, Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "CI"
+          },
+          "cik": {
+            "S": "0001739940"
+          },
+          "name": {
+            "S": "Cigna Group"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "SLB"
+          },
+          "cik": {
+            "S": "0000087347"
+          },
+          "name": {
+            "S": "SLB LIMITED/NV"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "APD"
+          },
+          "cik": {
+            "S": "0000002969"
+          },
+          "name": {
+            "S": "Air Products & Chemicals, Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "AEP"
+          },
+          "cik": {
+            "S": "0000004904"
+          },
+          "name": {
+            "S": "AMERICAN ELECTRIC POWER CO INC"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "URI"
+          },
+          "cik": {
+            "S": "0001067701"
+          },
+          "name": {
+            "S": "UNITED RENTALS, INC."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "GWW"
+          },
+          "cik": {
+            "S": "0000277135"
+          },
+          "name": {
+            "S": "W.W. GRAINGER, INC."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "KMB"
+          },
+          "cik": {
+            "S": "0000055785"
+          },
+          "name": {
+            "S": "KIMBERLY CLARK CORP"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "COR"
+          },
+          "cik": {
+            "S": "0001140859"
+          },
+          "name": {
+            "S": "Cencora, Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "DDOG"
+          },
+          "cik": {
+            "S": "0001561550"
+          },
+          "name": {
+            "S": "Datadog, Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "TDG"
+          },
+          "cik": {
+            "S": "0001260221"
+          },
+          "name": {
+            "S": "TransDigm Group INC"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "ALL"
+          },
+          "cik": {
+            "S": "0000899051"
+          },
+          "name": {
+            "S": "ALLSTATE CORP"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "ET"
+          },
+          "cik": {
+            "S": "0001276187"
+          },
+          "name": {
+            "S": "Energy Transfer LP"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "ROST"
+          },
+          "cik": {
+            "S": "0000745732"
+          },
+          "name": {
+            "S": "ROSS STORES, INC."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "LNG"
+          },
+          "cik": {
+            "S": "0000003570"
+          },
+          "name": {
+            "S": "Cheniere Energy, Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "BSX"
+          },
+          "cik": {
+            "S": "0000885725"
+          },
+          "name": {
+            "S": "BOSTON SCIENTIFIC CORP"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "TRGP"
+          },
+          "cik": {
+            "S": "0001389170"
+          },
+          "name": {
+            "S": "Targa Resources Corp."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "DLR"
+          },
+          "cik": {
+            "S": "0001297996"
+          },
+          "name": {
+            "S": "DIGITAL REALTY TRUST, INC."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "MPWR"
+          },
+          "cik": {
+            "S": "0001280452"
+          },
+          "name": {
+            "S": "MONOLITHIC POWER SYSTEMS, INC."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "PSA"
+          },
+          "cik": {
+            "S": "0001393311"
+          },
+          "name": {
+            "S": "Public Storage"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "HOOD"
+          },
+          "cik": {
+            "S": "0001783879"
+          },
+          "name": {
+            "S": "Robinhood Markets, Inc."
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "BE"
+          },
+          "cik": {
+            "S": "0001664703"
+          },
+          "name": {
+            "S": "Bloom Energy Corp"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "MET"
+          },
+          "cik": {
+            "S": "0001099219"
+          },
+          "name": {
+            "S": "METLIFE INC"
+          },
+          "enabled": {
+            "BOOL": true
+          },
+          "enabled_marker": {
+            "S": "ENABLED"
+          }
+        },
+        "ConditionExpression": "attribute_not_exists(cik)"
+      }
+    },
+    {
+      "Put": {
+        "TableName": "arn:aws:dynamodb:us-east-1:559007813222:table/finbot-prod-companies",
+        "Item": {
+          "repository_schema_version": {
+            "N": "1"
+          },
+          "ticker": {
+            "S": "EW"
+          },
+          "cik": {
+            "S": "0001099800"
+          },
+          "name": {
+            "S": "Edwards Lifesciences Corp"
           },
           "enabled": {
             "BOOL": true
